@@ -65,6 +65,26 @@
             android:name=".vista.AgendaActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".vista.InformacionPersonalActivity"
+            android:exported="false" />
+        <activity
+            android:name=".vista.EditarInformacionActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".vista.MisCitasActivity"
+            android:exported="false" />
+        <activity
+            android:name=".vista.DetalleCitaActivity"
+            android:exported="false" />
+        <activity
+            android:name=".vista.HistorialCitasActivity"
+            android:exported="false" />
+        <activity
+            android:name=".vista.AgendarCitaActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>

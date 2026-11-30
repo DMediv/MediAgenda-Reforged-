@@ -134,4 +134,42 @@
     <string name="panel_info_personal">Información personal</string>
     <string name="panel_agendar_cita">Agendar cita</string>
     <string name="panel_historial_citas">Historial de citas</string>
+
+    <string name="info_usuario">Usuario: %1$s</string>
+    <string name="editar_titulo">Editar información</string>
+    <string name="editar_guardar">Guardar cambios</string>
+    <string name="editar_cancelar">Cancelar</string>
+
+
+    <string name="reprogramar_titulo">Reprogramar cita</string>
+    <string name="agendar_paso_medico">Médico</string>
+    <string name="agendar_paso_horario">Horario</string>
+    <string name="agendar_paso_confirmacion">Confirmación</string>
+    <string name="agendar_paso_n">Paso %1$d de 3</string>
+    <string name="agendar_buscar">Buscar médico o especialidad</string>
+    <string name="agendar_elige_medico">Elige un médico</string>
+    <string name="agendar_elige_dia">Elige un día con punto para ver sus horarios.</string>
+    <string name="agendar_leyenda">Días con horarios · fines de semana y días pasados no disponibles</string>
+    <string name="agendar_horarios_del">Horarios del %1$s</string>
+    <string name="agendar_resumen">Resumen de la cita</string>
+    <string name="agendar_aviso">Podrás cancelar hasta 3 h antes de la cita y reprogramarla una sola vez hasta 24 h antes.</string>
+    <string name="reprogramar_aviso">La cita pasará a «Reprogramada» y ya no podrás volver a reprogramarla.</string>
+    <string name="agendar_confirmar">Confirmar cita</string>
+    <string name="reprogramar_confirmar">Confirmar cambio</string>
+
+    <string name="detalle_medico">Médico</string>
+    <string name="detalle_especialidad">Especialidad</string>
+    <string name="cita_aviso_reglas">Reprogramar: una sola vez y hasta 24 h antes de la cita. Cancelar: hasta 3 h antes de la cita.</string>
+    <string name="cita_aviso_reprogramada">Esta cita ya se reprogramó una vez, por eso ya no se puede reprogramar de nuevo.</string>
+    <string name="cita_reprogramar">Reprogramar</string>
+    <string name="cita_cancelar">Cancelar cita</string>
+    <string name="cancelar_titulo">¿Cancelar esta cita?</string>
+    <string name="cancelar_texto">Esta acción no se puede deshacer. El horario volverá a quedar disponible.</string>
+    <string name="cancelar_no">No, volver</string>
+    <string name="cancelar_si">Sí, cancelar</string>
+
+    <string name="historial_todas">Todas</string>
+    <string name="historial_atendidas">Atendidas</string>
+    <string name="historial_canceladas">Canceladas</string>
+
 </resources>

@@ -73,5 +73,11 @@ object clsFechas {
         return "${MESES_LARGOS[mes]} $anio"
     }
 
+    fun fechaNumerica(fecha: String): String {
+        if (fecha.length < 10) return ""
+        return "${fecha.substring(8, 10)}/${fecha.substring(5, 7)}/${fecha.substring(0, 4)}"
+    }
+
+
 
 }
