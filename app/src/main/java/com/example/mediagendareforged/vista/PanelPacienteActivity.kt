@@ -1,5 +1,6 @@
 package com.example.mediagendareforged.vista
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.ImageButton
@@ -89,15 +90,25 @@ class PanelPacienteActivity : AppCompatActivity() {
     private fun configurarListeners() {
         btnCerrarSesion.setOnClickListener { presentador.cerrarSesion() }
 
-        lytProximaCita.setOnClickListener { mostrarAviso("Detalle de cita: próximamente") }
-        lytAccesoInfo.setOnClickListener { mostrarAviso("Información personal: próximamente") }
-        navPerfil.setOnClickListener { mostrarAviso("Información personal: próximamente") }
-        lytAccesoMisCitas.setOnClickListener { mostrarAviso("Mis citas: próximamente") }
-        navMisCitas.setOnClickListener { mostrarAviso("Mis citas: próximamente") }
-        lytAccesoAgendar.setOnClickListener { mostrarAviso("Agendar cita: próximamente") }
-        navAgendar.setOnClickListener { mostrarAviso("Agendar cita: próximamente") }
-        lytAccesoHistorial.setOnClickListener { mostrarAviso("Historial: próximamente") }
-        navHistorial.setOnClickListener { mostrarAviso("Historial: próximamente") }
+        lytProximaCita.setOnClickListener {
+            if (idProximaCita != 0) {
+                val intent = Intent(this, DetalleCitaActivity::class.java)
+                intent.putExtra("ID_CITA", idProximaCita)
+                startActivity(intent)
+            }
+        }
+        lytAccesoMisCitas.setOnClickListener { clsNavegacion.abrirDestinoPaciente(this, MisCitasActivity::class.java) }
+        navMisCitas.setOnClickListener { clsNavegacion.abrirDestinoPaciente(this, MisCitasActivity::class.java) }
+        lytAccesoInfo.setOnClickListener { clsNavegacion.abrirDestinoPaciente(this, InformacionPersonalActivity::class.java) }
+        navPerfil.setOnClickListener { clsNavegacion.abrirDestinoPaciente(this, InformacionPersonalActivity::class.java) }
+        lytAccesoAgendar.setOnClickListener { clsNavegacion.abrirDestinoPaciente(this, AgendarCitaActivity::class.java) }
+        navAgendar.setOnClickListener { clsNavegacion.abrirDestinoPaciente(this, AgendarCitaActivity::class.java) }
+        lytAccesoHistorial.setOnClickListener { clsNavegacion.abrirDestinoPaciente(this, HistorialCitasActivity::class.java) }
+        navHistorial.setOnClickListener { clsNavegacion.abrirDestinoPaciente(this, HistorialCitasActivity::class.java) }
+
+// MisCitasActivity.kt, InformacionPersonalActivity.kt y DetalleCitaActivity.kt  (1 línea en cada una)
+        navHistorial.setOnClickListener { clsNavegacion.abrirDestinoPaciente(this, HistorialCitasActivity::class.java) }
+
     }
 
     fun mostrarCargando(cargando: Boolean) {

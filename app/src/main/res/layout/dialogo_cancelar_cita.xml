@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/tarjeta"
+    android:orientation="vertical"
+    android:padding="@dimen/relleno_tarjeta">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <ImageView
+            android:layout_width="@dimen/icono"
+            android:layout_height="@dimen/icono"
+            android:layout_marginEnd="8dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_advertencia"
+            app:tint="@color/rojo_alerta" />
+
+        <TextView
+            style="@style/Texto.Encabezado"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/cancelar_titulo" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/txtDialogoFecha"
+        style="@style/Texto.Cuerpo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        tools:text="vie 27 nov, 10:30" />
+
+    <TextView
+        android:id="@+id/txtDialogoMedico"
+        style="@style/Texto.Secundario"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        tools:text="Carlos Hernández Ruiz" />
+
+    <TextView
+        style="@style/Texto.Cuerpo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="@string/cancelar_texto" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/separacion_secciones"
+        android:orientation="horizontal">
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnNoVolver"
+            style="@style/Boton.Secundario"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/alto_boton"
+            android:layout_marginEnd="@dimen/separacion_lista"
+            android:layout_weight="1"
+            android:text="@string/cancelar_no" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnSiCancelar"
+            style="@style/Boton.Destructivo"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/alto_boton"
+            android:layout_weight="1"
+            android:text="@string/cancelar_si" />
+    </LinearLayout>
+</LinearLayout>

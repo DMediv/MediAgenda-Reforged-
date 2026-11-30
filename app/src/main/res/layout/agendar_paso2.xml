@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <!-- Médico elegido (aquí la especialidad va SIN color) -->
+    <TextView
+        android:id="@+id/txtMedicoElegido"
+        style="@style/Texto.Encabezado"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        tools:text="Carlos Hernández Ruiz" />
+
+    <TextView
+        android:id="@+id/txtDetalleMedico"
+        style="@style/Texto.Secundario"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        tools:text="Medicina interna · Consultorio 101" />
+
+    <!-- Calendario -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/separacion_campos"
+        android:background="@drawable/tarjeta"
+        android:orientation="vertical"
+        android:padding="8dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+            <ImageButton
+                android:id="@+id/btnMesAnterior"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/desc_mes_anterior"
+                android:src="@drawable/ic_anterior"
+                app:tint="@color/negro" />
+
+            <TextView
+                android:id="@+id/txtMes"
+                style="@style/Texto.Encabezado"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                tools:text="diciembre 2026" />
+
+            <ImageButton
+                android:id="@+id/btnMesSiguiente"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/desc_mes_siguiente"
+                android:src="@drawable/ic_siguiente"
+                app:tint="@color/negro" />
+        </LinearLayout>
+
+        <!-- Días de la semana (empieza en lunes) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:orientation="horizontal"
+            tools:ignore="HardcodedText">
+
+            <TextView style="@style/Texto.Nota" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:textColor="@color/texto_secundario" android:text="L" />
+            <TextView style="@style/Texto.Nota" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:textColor="@color/texto_secundario" android:text="M" />
+            <TextView style="@style/Texto.Nota" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:textColor="@color/texto_secundario" android:text="M" />
+            <TextView style="@style/Texto.Nota" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:textColor="@color/texto_secundario" android:text="J" />
+            <TextView style="@style/Texto.Nota" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:textColor="@color/texto_secundario" android:text="V" />
+            <TextView style="@style/Texto.Nota" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:textColor="@color/texto_secundario" android:text="S" />
+            <TextView style="@style/Texto.Nota" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:textColor="@color/texto_secundario" android:text="D" />
+        </LinearLayout>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rcvCalendario"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:nestedScrollingEnabled="false"
+            android:overScrollMode="never"
+            tools:itemCount="35"
+            tools:listitem="@layout/item_dia" />
+    </LinearLayout>
+
+    <!-- Leyenda -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <View
+            android:layout_width="6dp"
+            android:layout_height="6dp"
+            android:layout_marginEnd="6dp"
+            android:background="@drawable/punto_cita" />
+
+        <TextView
+            style="@style/Texto.Nota"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/agendar_leyenda"
+            android:textColor="@color/texto_secundario" />
+    </LinearLayout>
+
+    <!-- Horarios del día elegido -->
+    <TextView
+        android:id="@+id/txtTituloHorarios"
+        style="@style/Texto.Encabezado"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/separacion_secciones"
+        android:visibility="gone"
+        tools:text="Horarios del lunes 30 de noviembre de 2026" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:minHeight="56dp">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rcvHorarios"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:nestedScrollingEnabled="false"
+            android:visibility="gone"
+            tools:itemCount="9"
+            tools:listitem="@layout/item_horario" />
+
+        <TextView
+            android:id="@+id/txtSinHorarios"
+            style="@style/Texto.Secundario"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/agendar_elige_dia" />
+
+        <ProgressBar
+            android:id="@+id/prgHorarios"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:visibility="gone" />
+    </FrameLayout>
+</LinearLayout>
