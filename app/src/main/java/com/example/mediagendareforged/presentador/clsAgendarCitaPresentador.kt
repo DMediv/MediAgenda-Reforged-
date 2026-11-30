@@ -18,12 +18,11 @@ class clsAgendarCitaPresentador(private val vista: AgendarCitaActivity) {
 
     private val modelo = clsPacienteModelo()
 
-    // ---------- Datos de la cita que se está armando ----------
-    private var pasoActual = 0                 // 0 = médico, 1 = horario, 2 = confirmación
-    private var idCitaReprogramar = 0          // 0 = cita nueva; otro valor = se reprograma esa cita
+    private var pasoActual = 0
+    private var idCitaReprogramar = 0
     private var medico: dataMedico? = null
-    private var fecha = ""                     // "2026-12-01"
-    private var hora = ""                      // "09:30"
+    private var fecha = ""
+    private var hora = ""
 
     // ---------- Paso 1: médicos ----------
     private var medicos: List<dataMedico> = emptyList()
@@ -44,16 +43,13 @@ class clsAgendarCitaPresentador(private val vista: AgendarCitaActivity) {
     private val esReprogramacion: Boolean
         get() = idCitaReprogramar != 0
 
-    // =====================================================================
-    //  Inicio
-    // =====================================================================
+
 
     fun iniciarAgendar() {
         irAPaso(0)
         cargarMedicos()
     }
 
-    // Reprogramar: el médico ya está decidido, se empieza en el paso 2
     fun iniciarReprogramar(idCita: Int, idMedico: Int, nombreMedico: String,
                            especialidad: String, consultorio: String, ubicacion: String) {
         idCitaReprogramar = idCita
@@ -63,7 +59,7 @@ class clsAgendarCitaPresentador(private val vista: AgendarCitaActivity) {
         abrirPaso2()
     }
 
-    // Se llama al volver de "Sin conexión": repite lo que falló en el paso actual
+
     fun reintentar() {
         when (pasoActual) {
             0 -> cargarMedicos()
@@ -74,7 +70,6 @@ class clsAgendarCitaPresentador(private val vista: AgendarCitaActivity) {
         }
     }
 
-    // Botón "Anterior", flecha y botón Atrás del teléfono
     fun anterior() {
         when {
             pasoActual == 2 -> irAPaso(1)
@@ -83,7 +78,7 @@ class clsAgendarCitaPresentador(private val vista: AgendarCitaActivity) {
         }
     }
 
-    // Botón "Siguiente" / "Confirmar"
+
     fun siguiente() {
         when (pasoActual) {
             1 -> abrirPaso3()
@@ -96,9 +91,7 @@ class clsAgendarCitaPresentador(private val vista: AgendarCitaActivity) {
         vista.mostrarPaso(paso, hora.isNotEmpty())
     }
 
-    // =====================================================================
-    //  Paso 1 · Elegir médico (P7)
-    // =====================================================================
+
 
     private fun cargarMedicos() {
         vista.mostrarCargando(true)
@@ -136,7 +129,6 @@ class clsAgendarCitaPresentador(private val vista: AgendarCitaActivity) {
         aplicarFiltros()
     }
 
-    // Tocar una ficha la elige; tocarla otra vez la quita (se ven todos)
     fun filtrarEspecialidad(idEspecialidad: Int) {
         idEspecialidadFiltro = if (idEspecialidadFiltro == idEspecialidad) 0 else idEspecialidad
         vista.mostrarFichas(especialidades, idEspecialidadFiltro)
@@ -160,9 +152,7 @@ class clsAgendarCitaPresentador(private val vista: AgendarCitaActivity) {
         abrirPaso2()
     }
 
-    // =====================================================================
-    //  Paso 2 · Elegir día y horario (P8)
-    // =====================================================================
+
 
     private fun abrirPaso2() {
         val m = medico ?: return
@@ -253,8 +243,7 @@ class clsAgendarCitaPresentador(private val vista: AgendarCitaActivity) {
         }
     }
 
-    // Celdas del mes. Días pasados y fines de semana van en gris y no se pueden tocar.
-    // El punto marca los días que tienen al menos un horario libre.
+
     private fun construirDias(): List<dataDiaCalendario> {
         val calendario = Calendar.getInstance()
         calendario.clear()
@@ -283,9 +272,7 @@ class clsAgendarCitaPresentador(private val vista: AgendarCitaActivity) {
         return lista
     }
 
-    // =====================================================================
-    //  Paso 3 · Confirmación (P9)
-    // =====================================================================
+
 
     private fun abrirPaso3() {
         val m = medico ?: return
@@ -333,7 +320,7 @@ class clsAgendarCitaPresentador(private val vista: AgendarCitaActivity) {
         }
     }
 
-    // "Pérez" → "perez": para buscar sin importar acentos ni mayúsculas
+
     private fun normalizar(texto: String): String {
         return Normalizer.normalize(texto, Normalizer.Form.NFD)
             .replace(Regex("\\p{M}"), "")
