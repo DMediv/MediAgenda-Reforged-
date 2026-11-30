@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Casilla activa: borde azul -->
+    <item android:state_focused="true">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/blanco" />
+            <stroke android:width="@dimen/borde" android:color="@color/azul_primario" />
+            <corners android:radius="4dp" />
+        </shape>
+    </item>
+    <!-- Resto: borde negro, igual que los campos -->
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/blanco" />
+            <stroke android:width="@dimen/borde" android:color="@color/negro" />
+            <corners android:radius="4dp" />
+        </shape>
+    </item>
+</selector>

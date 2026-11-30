@@ -39,4 +39,22 @@ class clsAutentificacionModelo {
         retrofitCliente.token = ""
         return resultado
     }
+    suspend fun solicitarCodigo(correo: String): dataRespuesta<Any> {
+        return retrofitCliente.llamar {
+            retrofitCliente.api.solicitarCodigo(dataCorreoPeticion(correo))
+        }
+    }
+
+    suspend fun verificarCodigo(correo: String, codigo: String): dataRespuesta<Any> {
+        return retrofitCliente.llamar {
+            retrofitCliente.api.verificarCodigo(dataCodigoPeticion(correo, codigo))
+        }
+    }
+
+    suspend fun restablecerContrasena(datos: dataRestablecerPeticion): dataRespuesta<Any> {
+        return retrofitCliente.llamar {
+            retrofitCliente.api.restablecerContrasena(datos)
+        }
+    }
+
 }

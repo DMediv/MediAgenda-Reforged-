@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <TextView
+        style="@style/Texto.Encabezado"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/recuperar_paso_codigo" />
+
+    <!-- El texto con el correo se pone desde Kotlin -->
+    <TextView
+        android:id="@+id/txtDescCodigo"
+        style="@style/Texto.Secundario"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:layout_marginBottom="@dimen/separacion_secciones"
+        tools:text="Escribe el código de 6 dígitos que enviamos a correo@ejemplo.com." />
+
+    <!-- Seis casillas de un dígito; el salto entre ellas se hace en Kotlin -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+        <EditText
+            android:id="@+id/txtCodigo1"
+            style="@style/CasillaCodigo"
+            android:layout_width="0dp"
+            android:layout_height="52dp"
+            android:layout_weight="1" />
+        <EditText
+            android:id="@+id/txtCodigo2"
+            style="@style/CasillaCodigo"
+            android:layout_width="0dp"
+            android:layout_height="52dp"
+            android:layout_weight="1" />
+        <EditText
+            android:id="@+id/txtCodigo3"
+            style="@style/CasillaCodigo"
+            android:layout_width="0dp"
+            android:layout_height="52dp"
+            android:layout_weight="1" />
+        <EditText
+            android:id="@+id/txtCodigo4"
+            style="@style/CasillaCodigo"
+            android:layout_width="0dp"
+            android:layout_height="52dp"
+            android:layout_weight="1" />
+        <EditText
+            android:id="@+id/txtCodigo5"
+            style="@style/CasillaCodigo"
+            android:layout_width="0dp"
+            android:layout_height="52dp"
+            android:layout_weight="1" />
+        <EditText
+            android:id="@+id/txtCodigo6"
+            style="@style/CasillaCodigo"
+            android:layout_width="0dp"
+            android:layout_height="52dp"
+            android:layout_weight="1" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/txtErrorCodigo"
+        style="@style/Texto.Error"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:visibility="gone"
+        tools:text="El código es incorrecto. Te quedan 2 intentos."
+        tools:visibility="visible" />
+
+    <TextView
+        android:id="@+id/txtReenviar"
+        style="@style/Texto.Enlace"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="@dimen/separacion_campos"
+        android:text="@string/recuperar_reenviar" />
+
+    <TextView
+        style="@style/Texto.Secundario"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/aviso_info"
+        android:padding="12dp"
+        android:text="@string/recuperar_aviso_codigo"
+        android:textColor="@color/negro" />
+</LinearLayout>

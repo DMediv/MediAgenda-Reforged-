@@ -33,11 +33,10 @@ class clsHorariosAdaptador(private val alElegir: (String) -> Unit) :
     override fun onBindViewHolder(bloque: Bloque, posicion: Int) {
         val hora = horarios[posicion]
         bloque.txtBloque.text = hora
-        // isSelected activa el estado "seleccionado" de pestana.xml y texto_pestana.xml
         bloque.txtBloque.isSelected = hora == elegido
         bloque.txtBloque.setOnClickListener {
             elegido = hora
-            notifyDataSetChanged()           // repinta: solo el elegido queda azul
+            notifyDataSetChanged()
             alElegir(hora)
         }
     }

@@ -6,7 +6,6 @@ import android.view.View
 import android.widget.LinearLayout
 import android.widget.ProgressBar
 import android.widget.TextView
-import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.AppCompatButton
@@ -70,7 +69,10 @@ class LoginActivity : AppCompatActivity() {
         txtCrearCuenta.setOnClickListener {
             startActivity(Intent(this, RegistroActivity::class.java))
         }
-        txtOlvideContrasena.setOnClickListener { mostrarAviso("Recuperar contraseña: próximamente") }
+        txtOlvideContrasena.setOnClickListener {
+            startActivity(Intent(this, RecuperarContrasenaActivity::class.java))
+        }
+
     }
 
 
@@ -114,9 +116,7 @@ class LoginActivity : AppCompatActivity() {
         finish()
     }
 
-    private fun mostrarAviso(mensaje: String) {
-        Toast.makeText(this, mensaje, Toast.LENGTH_SHORT).show()
-    }
+
 
 
 }

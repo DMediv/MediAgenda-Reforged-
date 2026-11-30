@@ -172,4 +172,23 @@
     <string name="historial_atendidas">Atendidas</string>
     <string name="historial_canceladas">Canceladas</string>
 
+
+    <string name="recuperar_titulo">Recuperar contraseña</string>
+    <string name="recuperar_paso_n">Paso %1$d de 3</string>
+    <string name="recuperar_paso_correo">Correo</string>
+    <string name="recuperar_paso_codigo">Código</string>
+    <string name="recuperar_paso_contrasena">Nueva contraseña</string>
+    <string name="recuperar_desc_correo">Escribe el correo con el que te registraste.</string>
+    <string name="recuperar_aviso_correo">Si el correo está registrado, te enviaremos un código temporal de 6 dígitos. Revisa también la carpeta de spam.</string>
+    <string name="recuperar_desc_codigo">Escribe el código de 6 dígitos que enviamos a %1$s.</string>
+    <string name="recuperar_reenviar">Reenviar código</string>
+    <string name="recuperar_aviso_codigo">El código es de un solo uso, vale 30 minutos y tienes 3 intentos. Puedes reenviarlo las veces que necesites.</string>
+    <string name="recuperar_desc_contrasena">Crea una contraseña nueva de al menos 8 caracteres.</string>
+    <string name="recuperar_nueva">Nueva contraseña</string>
+    <string name="recuperar_aviso_contrasena">Al guardar, volverás a Inicio de sesión para entrar con tu nueva contraseña.</string>
+    <string name="recuperar_enviar">Enviar código</string>
+    <string name="recuperar_verificar">Verificar código</string>
+    <string name="recuperar_guardar">Guardar contraseña</string>
+    <string name="desc_casilla">Dígito %1$d del código</string>
+
 </resources>

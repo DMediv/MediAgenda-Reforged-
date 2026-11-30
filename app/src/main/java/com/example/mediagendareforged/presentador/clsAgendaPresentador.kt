@@ -33,7 +33,7 @@ class clsAgendaPresentador(private val vista: AgendaActivity) {
     }
 
     fun mesAnterior() {
-        if (esMesActual()) return                           // no se consultan meses pasados
+        if (esMesActual()) return
         if (mes == 0) { mes = 11; anio-- } else mes--
         cargarMes()
     }
@@ -63,7 +63,7 @@ class clsAgendaPresentador(private val vista: AgendaActivity) {
             val resultado = modelo.obtenerDiasConCitas(textoMes)
 
             withContext(Dispatchers.Main) {
-                if (textoMes != mesPedido) return@withContext   // ya cambió de mes
+                if (textoMes != mesPedido) return@withContext
                 val datos = resultado.data
 
                 when {
