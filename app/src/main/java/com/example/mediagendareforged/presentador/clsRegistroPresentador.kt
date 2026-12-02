@@ -68,7 +68,6 @@ class clsRegistroPresentador(private val vista: RegistroActivity) {
                         vista.mostrarPaso(2)
                     }
                     resultado.status == retrofitCliente.SIN_CONEXION -> vista.abrirSinConexion()
-                    // «Este correo ya está registrado.» u otro error del campo, en línea (A4)
                     else -> vista.mostrarErrorCorreo(resultado.message)
                 }
             }
@@ -131,13 +130,12 @@ class clsRegistroPresentador(private val vista: RegistroActivity) {
         vista.mostrarCargando(true)
         CoroutineScope(Dispatchers.IO).launch {
 
-            // 1. ¿El usuario está libre?
             val verificacion = modelo.verificarUsuario(usuarioLimpio)
             if (verificacion.status != retrofitCliente.EXITO || verificacion.data?.disponible != true) {
                 withContext(Dispatchers.Main) {
                     vista.mostrarCargando(false)
                     if (verificacion.status == retrofitCliente.SIN_CONEXION) vista.abrirSinConexion()
-                    else vista.mostrarErrorUsuario(verificacion.message)   // «Este usuario ya está en uso.»
+                    else vista.mostrarErrorUsuario(verificacion.message)
                 }
                 return@launch
             }
@@ -150,7 +148,7 @@ class clsRegistroPresentador(private val vista: RegistroActivity) {
                 when (resultado.status) {
                     retrofitCliente.EXITO -> vista.registroExitoso(resultado.message)
                     retrofitCliente.SIN_CONEXION -> vista.abrirSinConexion()
-                    else -> vista.mostrarAviso(resultado.message)   // p. ej. 409 si alguien ocupó el correo justo antes
+                    else -> vista.mostrarAviso(resultado.message)
                 }
             }
         }

@@ -27,7 +27,6 @@ class clsMisPacientesPresentador(private val vista: MisPacientesActivity) {
 
                 when {
                     resultado.status == retrofitCliente.EXITO && lista != null -> {
-                        // La fecha se convierte una sola vez: "2026-11-09" → "lun 9 nov"
                         todos = lista.map { it.copy(ultimaCita = clsFechas.fechaCorta(it.ultimaCita)) }
                         filtrar(busqueda)
                     }

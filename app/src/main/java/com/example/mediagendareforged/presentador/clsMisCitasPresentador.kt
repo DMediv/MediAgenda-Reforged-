@@ -12,7 +12,6 @@ class clsMisCitasPresentador(private val vista: MisCitasActivity) {
 
     private val modelo = clsPacienteModelo()
 
-    // Citas activas (Programada y Reprogramada), de la más cercana a la más lejana
     fun cargarCitas() {
         vista.mostrarCargando(true)
         CoroutineScope(Dispatchers.IO).launch {

@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">MediAgenda(Reforged)</string>
+    <string name="app_name">MediAgenda</string>
     <string name="app_nombre_visible">MediAgenda</string>
 
     <string name="login_usuario">Usuario o correo</string>

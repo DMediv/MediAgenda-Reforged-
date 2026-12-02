@@ -1,5 +1,12 @@
+import java.util.Properties
 plugins {
     alias(libs.plugins.android.application)
+}
+
+val archivoFirma = rootProject.file("keystore.properties")
+val propiedadesFirma = Properties()
+if (archivoFirma.exists()) {
+    archivoFirma.inputStream().use { propiedadesFirma.load(it) }
 }
 
 android {
@@ -18,11 +25,24 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    signingConfigs {
+        create("release") {
+            if (archivoFirma.exists()) {
+                storeFile = rootProject.file(propiedadesFirma.getProperty("storeFile"))
+                storePassword = propiedadesFirma.getProperty("storePassword")
+                keyAlias = propiedadesFirma.getProperty("keyAlias")
+                keyPassword = propiedadesFirma.getProperty("keyPassword")
+            }
+        }
+    }
+
     buildTypes {
         release {
             optimization {
                 enable = true
-                packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
+            }
+            if (archivoFirma.exists()) {
+                signingConfig = signingConfigs.getByName("release")
             }
         }
     }

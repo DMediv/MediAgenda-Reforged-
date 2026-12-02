@@ -41,7 +41,7 @@ class clsInfoPacientePresentador(private val vista: InfoPacienteActivity) {
 
                         val h = info.historialMedico
                         if (h == null) {
-                            vista.ocultarHistorial()          // sin citas no canceladas (P-19)
+                            vista.ocultarHistorial()
                         } else {
                             vista.mostrarHistorial(
                                 h.tipoSangre,
@@ -59,7 +59,7 @@ class clsInfoPacientePresentador(private val vista: InfoPacienteActivity) {
                     }
                     resultado.status == retrofitCliente.SESION_EXPIRADA -> vista.abrirSesionExpirada()
                     resultado.status == retrofitCliente.SIN_CONEXION -> vista.abrirSinConexion()
-                    else -> vista.mostrarErrorYCerrar(resultado.message)   // p. ej. 403
+                    else -> vista.mostrarErrorYCerrar(resultado.message)
                 }
             }
         }

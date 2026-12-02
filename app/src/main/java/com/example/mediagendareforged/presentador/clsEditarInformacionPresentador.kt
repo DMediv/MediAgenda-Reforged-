@@ -13,7 +13,6 @@ class clsEditarInformacionPresentador(private val vista: EditarInformacionActivi
 
     private val modelo = clsPacienteModelo()
 
-    // Llena el formulario con lo que está guardado
     fun cargarPerfil() {
         vista.mostrarCargando(true)
         CoroutineScope(Dispatchers.IO).launch {
@@ -35,7 +34,6 @@ class clsEditarInformacionPresentador(private val vista: EditarInformacionActivi
         }
     }
 
-    // Mismas validaciones que los pasos 1 y 2 del registro
     fun guardar(
         nombres: String, apellidos: String, fechaNacimiento: String, genero: String,
         telefono: String, codigoPostal: String, ciudad: String, estado: String,
@@ -87,7 +85,6 @@ class clsEditarInformacionPresentador(private val vista: EditarInformacionActivi
                     resultado.status == retrofitCliente.EXITO -> vista.cambiosGuardados(resultado.message)
                     resultado.status == retrofitCliente.SESION_EXPIRADA -> vista.abrirSesionExpirada()
                     resultado.status == retrofitCliente.SIN_CONEXION -> vista.abrirSinConexion()
-                    // «Este correo ya está registrado.» va debajo del campo, como en el registro
                     resultado.message.contains("correo", ignoreCase = true) -> vista.mostrarErrorCorreo(resultado.message)
                     else -> vista.mostrarAviso(resultado.message)
                 }

@@ -24,25 +24,22 @@ class clsAgendarCitaPresentador(private val vista: AgendarCitaActivity) {
     private var fecha = ""
     private var hora = ""
 
-    // ---------- Paso 1: médicos ----------
     private var medicos: List<dataMedico> = emptyList()
     private var especialidades: List<dataEspecialidad> = emptyList()
-    private var idEspecialidadFiltro = 0       // 0 = todas
+    private var idEspecialidadFiltro = 0
     private var busqueda = ""
 
-    // ---------- Paso 2: calendario ----------
     private val hoy = clsFechas.hoy()
     private val anioActual = hoy.substring(0, 4).toInt()
     private val mesActual = hoy.substring(5, 7).toInt() - 1
     private var anio = anioActual
-    private var mes = mesActual                // 0 = enero
+    private var mes = mesActual
     private var diasDisponibles: Set<String> = emptySet()
     private var mesPedido = ""
     private var fechaPedida = ""
 
     private val esReprogramacion: Boolean
         get() = idCitaReprogramar != 0
-
 
 
     fun iniciarAgendar() {
@@ -74,7 +71,7 @@ class clsAgendarCitaPresentador(private val vista: AgendarCitaActivity) {
         when {
             pasoActual == 2 -> irAPaso(1)
             pasoActual == 1 && !esReprogramacion -> irAPaso(0)
-            else -> vista.cerrar()       // paso 1, o paso 2 cuando se reprograma
+            else -> vista.cerrar()
         }
     }
 
@@ -250,21 +247,21 @@ class clsAgendarCitaPresentador(private val vista: AgendarCitaActivity) {
         calendario.set(anio, mes, 1)
 
         val diasDelMes = calendario.getActualMaximum(Calendar.DAY_OF_MONTH)
-        val huecos = (calendario.get(Calendar.DAY_OF_WEEK) + 5) % 7    // lunes = 0 huecos
+        val huecos = (calendario.get(Calendar.DAY_OF_WEEK) + 5) % 7
 
         val lista = mutableListOf<dataDiaCalendario>()
         repeat(huecos) { lista.add(dataDiaCalendario()) }
 
         for (dia in 1..diasDelMes) {
             val fechaDia = String.format(Locale.ROOT, "%04d-%02d-%02d", anio, mes + 1, dia)
-            val columna = (huecos + dia - 1) % 7                         // 0 = lunes … 6 = domingo
+            val columna = (huecos + dia - 1) % 7
             val finDeSemana = columna >= 5
             lista.add(
                 dataDiaCalendario(
                     fecha = fechaDia,
                     numero = dia,
-                    esPasado = fechaDia < hoy || finDeSemana,            // "no disponible"
-                    tieneCitas = fechaDia in diasDisponibles,            // aquí: "tiene horarios"
+                    esPasado = fechaDia < hoy || finDeSemana,
+                    tieneCitas = fechaDia in diasDisponibles,
                     seleccionado = fechaDia == fecha
                 )
             )
@@ -313,7 +310,6 @@ class clsAgendarCitaPresentador(private val vista: AgendarCitaActivity) {
                         cargarMes()
                         cargarHorarios(fecha)
                     }
-                    // p. ej. «Ya no puedes reprogramar esta cita porque faltan menos de 24 horas.»
                     else -> vista.mostrarErrorYCerrar(resultado.message)
                 }
             }

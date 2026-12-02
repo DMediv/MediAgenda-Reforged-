@@ -36,7 +36,7 @@ class clsPanelPacientePresentador(private val vista: PanelPacienteActivity) {
                 val lista = citas.data
                 when {
                     citas.status == retrofitCliente.EXITO && lista != null -> {
-                        val proxima = lista.firstOrNull()       // la más cercana
+                        val proxima = lista.firstOrNull()
                         if (proxima == null) {
                             vista.mostrarSinCitas()
                         } else {

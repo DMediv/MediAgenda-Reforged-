@@ -1,7 +1,6 @@
 package com.example.mediagendareforged.presentador
 
-import java.time.LocalDate
-import java.time.format.DateTimeParseException
+import java.util.Calendar
 
 object clsValidaciones {
 
@@ -11,6 +10,8 @@ object clsValidaciones {
     private val REGEX_USUARIO = Regex("^[A-Za-z0-9._-]{4,50}$")
     private val REGEX_TELEFONO = Regex("^[0-9]{10}$")
     private val REGEX_CODIGO_POSTAL = Regex("^[0-9]{5}$")
+
+    private val REGEX_FECHA = Regex("^[0-9]{4}-[0-9]{2}-[0-9]{2}$")
 
     fun validarObligatorio(valor: String): String? {
         return if (valor.isBlank()) MENSAJE_OBLIGATORIO else null
@@ -36,22 +37,30 @@ object clsValidaciones {
         return if (!REGEX_CORREO.matches(correo.trim())) "El correo electrónico no tiene un formato válido." else null
     }
 
-    // fecha en formato AAAA-MM-DD. "hoy" se puede cambiar en las pruebas.
-    fun validarFechaNacimiento(fecha: String, hoy: LocalDate = LocalDate.now()): String? {
+
+    fun validarFechaNacimiento(fecha: String, hoy: String = clsFechas.hoy()): String? {
         validarObligatorio(fecha)?.let { return it }
-        val fechaNacimiento = try {
-            LocalDate.parse(fecha)
-        } catch (e: DateTimeParseException) {
-            return "La fecha de nacimiento no es válida."
-        }
+        if (!REGEX_FECHA.matches(fecha) || !esFechaReal(fecha)) return "La fecha de nacimiento no es válida."
         return when {
-            !fechaNacimiento.isBefore(hoy) -> "La fecha de nacimiento debe ser anterior a hoy."
-            fechaNacimiento.isBefore(LocalDate.of(1900, 1, 1)) -> "La fecha de nacimiento no es válida."
+            fecha >= hoy -> "La fecha de nacimiento debe ser anterior a hoy."
+            fecha < "1900-01-01" -> "La fecha de nacimiento no es válida."
             else -> null
         }
     }
 
-    // Rangos provisionales de P-10 / D-10a
+    private fun esFechaReal(fecha: String): Boolean {
+        val calendario = Calendar.getInstance()
+        calendario.isLenient = false
+        calendario.clear()
+        calendario.set(fecha.substring(0, 4).toInt(), fecha.substring(5, 7).toInt() - 1, fecha.substring(8, 10).toInt())
+        return try {
+            calendario.timeInMillis
+            true
+        } catch (e: IllegalArgumentException) {
+            false
+        }
+    }
+
     fun validarPeso(peso: String): String? =
         validarDecimal(peso, 1.0, 500.0, "El peso debe estar entre 1 y 500 kg.")
 

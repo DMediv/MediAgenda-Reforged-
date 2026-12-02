@@ -30,8 +30,8 @@ object clsFechas {
         val dia = fecha.substring(8, 10).toInt()
 
         val calendario = Calendar.getInstance()
-        calendario.set(anio, mes - 1, dia)                     // en Calendar, enero = 0
-        val diaSemana = DIAS[calendario.get(Calendar.DAY_OF_WEEK) - 1]   // domingo = 1
+        calendario.set(anio, mes - 1, dia)
+        val diaSemana = DIAS[calendario.get(Calendar.DAY_OF_WEEK) - 1]
 
         return "$diaSemana $dia de ${MESES_LARGOS[mes - 1]} de $anio"
     }

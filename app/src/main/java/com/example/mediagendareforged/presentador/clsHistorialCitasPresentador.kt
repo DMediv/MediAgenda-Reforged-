@@ -19,17 +19,14 @@ class clsHistorialCitasPresentador(private val vista: HistorialCitasActivity) {
     private val modelo = clsPacienteModelo()
     private var filtroPedido = TODAS
 
-    // filtro: TODAS, ATENDIDAS o CANCELADAS
     fun cargarCitas(filtro: String) {
         filtroPedido = filtro
         vista.mostrarCargando(true)
         CoroutineScope(Dispatchers.IO).launch {
-            // "Todas" no manda el parámetro estado (null)
             val estado = if (filtro == TODAS) null else filtro
             val resultado = modelo.obtenerMisCitas("historial", estado)
 
             withContext(Dispatchers.Main) {
-                // Si mientras tanto se eligió otra ficha, esta respuesta ya no sirve
                 if (filtro != filtroPedido) return@withContext
 
                 vista.mostrarCargando(false)
