@@ -1,8 +1,10 @@
 package com.example.mediagendareforged.presentador
 
+import com.example.mediagendareforged.conexion.clsDispositivo
 import com.example.mediagendareforged.conexion.retrofitCliente
 import com.example.mediagendareforged.modelo.clsAutentificacionModelo
 import com.example.mediagendareforged.modelo.clsMedicoModelo
+import com.example.mediagendareforged.modelo.clsNotificacionesModelo
 import com.example.mediagendareforged.vista.PanelMedicoActivity
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -13,11 +15,13 @@ class clsPanelMedicoPresentador(private val vista: PanelMedicoActivity) {
 
     private val modeloMedico = clsMedicoModelo()
     private val modeloAutentificacion = clsAutentificacionModelo()
+    private val modeloNotificaciones = clsNotificacionesModelo()
 
     fun cargarPanel() {
         vista.mostrarCargando(true)
         CoroutineScope(Dispatchers.IO).launch {
             val resultado = modeloMedico.obtenerPanel()
+            val avisos = modeloNotificaciones.obtenerNotificaciones()
 
             withContext(Dispatchers.Main) {
                 vista.mostrarCargando(false)
@@ -28,6 +32,7 @@ class clsPanelMedicoPresentador(private val vista: PanelMedicoActivity) {
                         val medico = panel.medico
                         vista.mostrarMedico(medico.nombre, "${medico.especialidad} · ${medico.consultorio}")
                         vista.mostrarResumen(panel.resumenHoy.programadas, panel.resumenHoy.atendidas)
+                        vista.mostrarNoLeidas(avisos.data?.noLeidas ?: 0)
 
                         val cita = panel.siguienteCita
                         if (cita == null) {
@@ -53,12 +58,16 @@ class clsPanelMedicoPresentador(private val vista: PanelMedicoActivity) {
         }
     }
 
+    fun registrarDispositivo() {
+        clsDispositivo.registrar()
+    }
+
     fun cerrarSesion() {
         vista.mostrarCargando(true)
-        CoroutineScope(Dispatchers.IO).launch {
-            modeloAutentificacion.cerrarSesion()
-            withContext(Dispatchers.Main) {
-                vista.abrirLogin()
+        clsDispositivo.obtenerToken { tokenFcm ->
+            CoroutineScope(Dispatchers.IO).launch {
+                modeloAutentificacion.cerrarSesion(tokenFcm)
+                withContext(Dispatchers.Main) { vista.abrirLogin() }
             }
         }
     }

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="google_app_id" translatable="false">1:764505055866:android:09a1ab22e2654b032251c3</string>
+
+    <string name="google_api_key" translatable="false">AIzaSyCv_RLAdrpPDGvN3FXfrAC89Iv8srs4w-I</string>
+
+    <string name="gcm_defaultSenderId" translatable="false">764505055866</string>
+
+    <string name="project_id" translatable="false">mediagenda-b5d1a</string>
+</resources>

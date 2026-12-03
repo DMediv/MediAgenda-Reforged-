@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">MediAgenda(Reforged)</string>
+    <string name="app_name">MediAgenda</string>
     <string name="app_nombre_visible">MediAgenda</string>
 
     <string name="login_usuario">Usuario o correo</string>
@@ -88,7 +88,7 @@
     <string name="desc_cerrar_sesion">Cerrar sesión</string>
 
     <string name="panel_resumen_hoy">Resumen de hoy</string>
-    <string name="panel_programadas">Programadas</string>
+    <string name="panel_programadas">Agendadas</string>
     <string name="panel_atendidas">Atendidas</string>
     <string name="panel_siguiente_cita">Siguiente cita</string>
     <string name="panel_sin_citas">No tienes citas próximas.</string>
@@ -104,7 +104,7 @@
     <string name="detalle_consultorio">Consultorio</string>
     <string name="detalle_estado">Estado</string>
     <string name="detalle_ver_paciente"><u>Ver paciente</u></string>
-    <string name="detalle_aviso">El estado de la cita se actualiza solo: pasa a «Atendida» al terminar (inicio + 30 min). Desde la app solo se consulta.</string>
+    <string name="detalle_aviso">El médico marca la cita como «Atendida» desde MediAgenda Web. Desde la app solo se consulta.</string>
 
     <string name="pacientes_titulo">Mis pacientes</string>
     <string name="pacientes_buscar">Buscar por nombre</string>
@@ -186,6 +186,17 @@
     <string name="cancelar_texto">Esta acción no se puede deshacer. El horario volverá a quedar disponible.</string>
     <string name="cancelar_no">No, volver</string>
     <string name="cancelar_si">Sí, cancelar</string>
+
+    <string name="notificaciones_titulo">Notificaciones</string>
+    <string name="notificaciones_vacio">No tienes notificaciones.</string>
+    <string name="desc_notificaciones">Notificaciones</string>
+    <string name="canal_citas_nombre">Cambios en tus citas</string>
+    <string name="canal_citas_descripcion">Avisos cuando una cita se cancela o se reprograma.</string>
+    <string name="detalle_consulta">Resultado de la consulta</string>
+    <string name="detalle_diagnostico">Diagnóstico</string>
+    <string name="detalle_tratamiento">Tratamiento indicado</string>
+    <string name="detalle_sin_tratamiento">El médico no indicó medicamentos.</string>
+    <string name="cita_aviso_cancelada_medico">El médico canceló esta cita. Puedes agendar una nueva en otro horario.</string>
 
     <string name="historial_todas">Todas</string>
     <string name="historial_atendidas">Atendidas</string>

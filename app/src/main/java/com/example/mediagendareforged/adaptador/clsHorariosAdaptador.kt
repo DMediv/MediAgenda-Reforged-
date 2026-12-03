@@ -13,7 +13,7 @@ class clsHorariosAdaptador(private val alElegir: (String) -> Unit) :
     private var horarios: List<String> = emptyList()
     private var elegido = ""
 
-    // elegido: la hora que ya estaba elegida ("" si ninguna)
+
     fun actualizar(lista: List<String>, horaElegida: String) {
         horarios = lista
         elegido = horaElegida

@@ -1,6 +1,9 @@
 package com.example.mediagendareforged.vista
 
+import android.Manifest
 import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
 import android.view.View
 import android.widget.ImageButton
@@ -9,7 +12,9 @@ import android.widget.ProgressBar
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.mediagendareforged.R
@@ -17,9 +22,14 @@ import com.example.mediagendareforged.presentador.clsPanelPacientePresentador
 
 class PanelPacienteActivity : AppCompatActivity() {
 
+    private val permisoNotificaciones =
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) { }
+
     private lateinit var presentador: clsPanelPacientePresentador
 
     private lateinit var btnCerrarSesion: ImageButton
+    private lateinit var btnNotificaciones: ImageButton
+    private lateinit var txtNoLeidas: TextView
     private lateinit var txtSaludo: TextView
     private lateinit var lytProximaCita: LinearLayout
     private lateinit var txtCitaMes: TextView
@@ -56,6 +66,11 @@ class PanelPacienteActivity : AppCompatActivity() {
         configurarListeners()
         clsEstilos.activarDestino(findViewById(R.id.navInicio))
 
+        if (savedInstanceState == null) {
+            pedirPermisoNotificaciones()
+            presentador.registrarDispositivo()
+        }
+
         val nombre = intent.getStringExtra("NOMBRE") ?: ""
         if (nombre.isNotEmpty()) mostrarSaludo(nombre.split(" ").first())
     }
@@ -67,6 +82,8 @@ class PanelPacienteActivity : AppCompatActivity() {
 
     private fun enlazarVistas() {
         btnCerrarSesion = findViewById(R.id.btnCerrarSesion)
+        btnNotificaciones = findViewById(R.id.btnNotificaciones)
+        txtNoLeidas = findViewById(R.id.txtNoLeidas)
         txtSaludo = findViewById(R.id.txtSaludo)
         lytProximaCita = findViewById(R.id.lytProximaCita)
         txtCitaMes = findViewById(R.id.txtCitaMes)
@@ -89,6 +106,9 @@ class PanelPacienteActivity : AppCompatActivity() {
 
     private fun configurarListeners() {
         btnCerrarSesion.setOnClickListener { presentador.cerrarSesion() }
+        btnNotificaciones.setOnClickListener {
+            startActivity(Intent(this, NotificacionesActivity::class.java))
+        }
 
         lytProximaCita.setOnClickListener {
             if (idProximaCita != 0) {
@@ -104,9 +124,6 @@ class PanelPacienteActivity : AppCompatActivity() {
         lytAccesoAgendar.setOnClickListener { clsNavegacion.abrirDestinoPaciente(this, AgendarCitaActivity::class.java) }
         navAgendar.setOnClickListener { clsNavegacion.abrirDestinoPaciente(this, AgendarCitaActivity::class.java) }
         lytAccesoHistorial.setOnClickListener { clsNavegacion.abrirDestinoPaciente(this, HistorialCitasActivity::class.java) }
-        navHistorial.setOnClickListener { clsNavegacion.abrirDestinoPaciente(this, HistorialCitasActivity::class.java) }
-
-// MisCitasActivity.kt, InformacionPersonalActivity.kt y DetalleCitaActivity.kt  (1 línea en cada una)
         navHistorial.setOnClickListener { clsNavegacion.abrirDestinoPaciente(this, HistorialCitasActivity::class.java) }
 
     }
@@ -137,6 +154,20 @@ class PanelPacienteActivity : AppCompatActivity() {
         idProximaCita = 0
         lytProximaCita.visibility = View.GONE
         txtSinCitas.visibility = View.VISIBLE
+    }
+
+    fun mostrarNoLeidas(total: Int) {
+        txtNoLeidas.text = if (total > 99) "99+" else total.toString()
+        txtNoLeidas.visibility = if (total > 0) View.VISIBLE else View.GONE
+    }
+
+    private fun pedirPermisoNotificaciones() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
+            != PackageManager.PERMISSION_GRANTED
+        ) {
+            permisoNotificaciones.launch(Manifest.permission.POST_NOTIFICATIONS)
+        }
     }
 
     fun mostrarAviso(mensaje: String) {

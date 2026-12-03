@@ -30,7 +30,7 @@ object clsEstilos {
 
     fun pintarEstado(etiqueta: TextView, estado: String) {
         val color = when (estado.lowercase()) {
-            "programada" -> R.color.estado_programada
+            "agendada" -> R.color.estado_programada
             "reprogramada" -> R.color.estado_reprogramada
             "atendida" -> R.color.estado_atendida
             "cancelada" -> R.color.estado_cancelada

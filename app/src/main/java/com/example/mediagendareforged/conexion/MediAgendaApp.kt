@@ -14,6 +14,7 @@ class MediAgendaApp : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        clsAvisos.crearCanal(this)
         ProcessLifecycleOwner.get().lifecycle.addObserver(object : DefaultLifecycleObserver {
 
             override fun onStop(owner: LifecycleOwner) {
@@ -31,5 +32,6 @@ class MediAgendaApp : Application() {
 
             }
         })
+
     }
 }
