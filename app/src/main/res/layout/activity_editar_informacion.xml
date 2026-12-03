@@ -61,6 +61,27 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/separacion_secciones" />
 
+                <!-- v12: el correo ya no está en registro_paso2 (ahora se pide al crear la cuenta) -->
+                <TextView
+                    style="@style/Texto.Etiqueta"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="4dp"
+                    android:text="@string/campo_correo" />
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilCorreo"
+                    style="@style/Campo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/txtCorreo"
+                        style="@style/CampoTexto"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="textEmailAddress"
+                        android:maxLength="100" />
+                </com.google.android.material.textfield.TextInputLayout>
+
                 <!-- Botones al pie -->
                 <LinearLayout
                     android:layout_width="match_parent"

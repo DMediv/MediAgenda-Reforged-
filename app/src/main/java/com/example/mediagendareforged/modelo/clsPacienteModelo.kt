@@ -70,5 +70,30 @@ class clsPacienteModelo {
         }
     }
 
+    suspend fun obtenerCodigoPostal(cp: String): dataRespuesta<dataCodigoPostal> {
+        return retrofitCliente.llamar {
+            retrofitCliente.api.obtenerCodigoPostal(cp)
+        }
+    }
+
+    suspend fun completarRegistro(datos: dataCompletarRegistroPeticion): dataRespuesta<dataRegistroCompleto> {
+        return retrofitCliente.llamar {
+            retrofitCliente.api.completarRegistro(datos)
+        }
+    }
+
+    suspend fun obtenerDatosMedicos(): dataRespuesta<dataHistorialMedico> {
+        return retrofitCliente.llamar {
+            retrofitCliente.api.obtenerDatosMedicos()
+        }
+    }
+
+    suspend fun actualizarDatosMedicos(datos: dataDatosMedicosPeticion): dataRespuesta<Any> {
+        return retrofitCliente.llamar {
+            retrofitCliente.api.actualizarDatosMedicos(datos)
+        }
+    }
+
+
 
 }

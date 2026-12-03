@@ -12,6 +12,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.AppCompatButton
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.widget.doAfterTextChanged
 import com.example.mediagendareforged.R
 import com.example.mediagendareforged.modelo.dataPerfil
 import com.example.mediagendareforged.presentador.clsEditarInformacionPresentador
@@ -32,15 +33,17 @@ class EditarInformacionActivity : AppCompatActivity() {
     private lateinit var tilGenero: TextInputLayout
     private lateinit var tilTelefono: TextInputLayout
     private lateinit var tilCodigoPostal: TextInputLayout
-    private lateinit var tilCiudad: TextInputLayout
     private lateinit var tilEstado: TextInputLayout
-    private lateinit var tilDireccion: TextInputLayout
+    private lateinit var tilMunicipio: TextInputLayout
+    private lateinit var tilColonia: TextInputLayout
+    private lateinit var tilCalle: TextInputLayout
+    private lateinit var tilNumero: TextInputLayout
     private lateinit var tilCorreo: TextInputLayout
     private lateinit var btnCancelar: AppCompatButton
     private lateinit var btnGuardar: AppCompatButton
     private lateinit var prgCargando: ProgressBar
 
-    private var fechaNacimiento = ""          // AAAA-MM-DD, la que se manda a la API
+    private var fechaNacimiento = ""
     private var formularioCargado = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -58,8 +61,7 @@ class EditarInformacionActivity : AppCompatActivity() {
         configurarListeners()
     }
 
-    // Solo pide el perfil si todavía no se llenó el formulario:
-    // así, al volver de "Sin conexión", no se borra lo que el paciente ya escribió
+
     override fun onResume() {
         super.onResume()
         if (!formularioCargado) presentador.cargarPerfil()
@@ -74,9 +76,11 @@ class EditarInformacionActivity : AppCompatActivity() {
         tilGenero = findViewById(R.id.tilGenero)
         tilTelefono = findViewById(R.id.tilTelefono)
         tilCodigoPostal = findViewById(R.id.tilCodigoPostal)
-        tilCiudad = findViewById(R.id.tilCiudad)
         tilEstado = findViewById(R.id.tilEstado)
-        tilDireccion = findViewById(R.id.tilDireccion)
+        tilMunicipio = findViewById(R.id.tilMunicipio)
+        tilColonia = findViewById(R.id.tilColonia)
+        tilCalle = findViewById(R.id.tilCalle)
+        tilNumero = findViewById(R.id.tilNumero)
         tilCorreo = findViewById(R.id.tilCorreo)
         btnCancelar = findViewById(R.id.btnCancelar)
         btnGuardar = findViewById(R.id.btnGuardar)
@@ -90,9 +94,15 @@ class EditarInformacionActivity : AppCompatActivity() {
         btnGuardar.setOnClickListener {
             presentador.guardar(
                 tilNombres.texto(), tilApellidos.texto(), fechaNacimiento, tilGenero.texto(),
-                tilTelefono.texto(), tilCodigoPostal.texto(), tilCiudad.texto(),
-                tilEstado.texto(), tilDireccion.texto(), tilCorreo.texto()
+                tilTelefono.texto(), tilCodigoPostal.texto(), tilColonia.texto(),
+                tilCalle.texto(), tilNumero.texto(), tilCorreo.texto()
             )
+        }
+        // v12: al cambiar el C.P. se vuelven a llenar estado, municipio y colonias
+        tilCodigoPostal.editText?.doAfterTextChanged { texto ->
+            if (!formularioCargado) return@doAfterTextChanged
+            tilCodigoPostal.error = null
+            presentador.buscarCodigoPostal(texto?.toString() ?: "")
         }
     }
 
@@ -101,20 +111,19 @@ class EditarInformacionActivity : AppCompatActivity() {
         tilNombres.editText?.setText(perfil.nombres)
         tilApellidos.editText?.setText(perfil.apellidos)
         tilFechaNacimiento.editText?.setText(fechaVisible)
-        // false = no abrir ni filtrar la lista al poner el valor
         (tilGenero.editText as? MaterialAutoCompleteTextView)?.setText(perfil.genero, false)
         tilTelefono.editText?.setText(perfil.telefono)
         tilCodigoPostal.editText?.setText(perfil.codigoPostal)
-        tilCiudad.editText?.setText(perfil.ciudad)
         tilEstado.editText?.setText(perfil.estado)
-        tilDireccion.editText?.setText(perfil.direccion)
+        tilMunicipio.editText?.setText(perfil.ciudad)
+        tilCalle.editText?.setText(perfil.calle)
+        tilNumero.editText?.setText(perfil.numero)
         tilCorreo.editText?.setText(perfil.correo)
 
         formularioCargado = true
         scrFormulario.visibility = View.VISIBLE
     }
 
-    // El calendario abre en la fecha guardada
     private fun abrirCalendario() {
         val hoy = Calendar.getInstance()
         var anio = hoy.get(Calendar.YEAR) - 18
@@ -141,7 +150,7 @@ class EditarInformacionActivity : AppCompatActivity() {
 
     fun mostrarErrores(
         nombres: String?, apellidos: String?, fecha: String?, genero: String?, telefono: String?,
-        codigoPostal: String?, ciudad: String?, estado: String?, direccion: String?, correo: String?
+        codigoPostal: String?, colonia: String?, calle: String?, numero: String?, correo: String?
     ) {
         tilNombres.error = nombres
         tilApellidos.error = apellidos
@@ -149,10 +158,37 @@ class EditarInformacionActivity : AppCompatActivity() {
         tilGenero.error = genero
         tilTelefono.error = telefono
         tilCodigoPostal.error = codigoPostal
-        tilCiudad.error = ciudad
-        tilEstado.error = estado
-        tilDireccion.error = direccion
+        tilColonia.error = colonia
+        tilCalle.error = calle
+        tilNumero.error = numero
         tilCorreo.error = correo
+    }
+
+    fun mostrarCodigoPostal(municipio: String, estado: String, colonias: List<String>, coloniaElegida: String) {
+        tilMunicipio.editText?.setText(municipio)
+        tilEstado.editText?.setText(estado)
+        val lista = tilColonia.editText as MaterialAutoCompleteTextView
+        lista.setSimpleItems(colonias.toTypedArray())
+        val seleccion = when {
+            coloniaElegida in colonias -> coloniaElegida
+            colonias.size == 1 -> colonias[0]
+            else -> ""
+        }
+        lista.setText(seleccion, false)
+        tilCodigoPostal.error = null
+    }
+
+    fun limpiarCodigoPostal() {
+        tilMunicipio.editText?.setText("")
+        tilEstado.editText?.setText("")
+        val lista = tilColonia.editText as MaterialAutoCompleteTextView
+        lista.setSimpleItems(arrayOf())
+        lista.setText("", false)
+    }
+
+    fun mostrarErrorCodigoPostal(mensaje: String) {
+        limpiarCodigoPostal()
+        tilCodigoPostal.error = mensaje
     }
 
     fun mostrarErrorCorreo(mensaje: String) {
@@ -167,8 +203,8 @@ class EditarInformacionActivity : AppCompatActivity() {
     }
 
     fun cambiosGuardados(mensaje: String) {
-        mostrarAviso(mensaje)          // "Tus datos se actualizaron."
-        finish()                       // P2 se recarga sola en onResume
+        mostrarAviso(mensaje)
+        finish()
     }
 
     fun mostrarErrorYCerrar(mensaje: String) {

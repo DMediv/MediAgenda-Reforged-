@@ -12,6 +12,7 @@ object clsValidaciones {
     private val REGEX_CODIGO_POSTAL = Regex("^[0-9]{5}$")
 
     private val REGEX_FECHA = Regex("^[0-9]{4}-[0-9]{2}-[0-9]{2}$")
+    private val REGEX_NUMERO_DOMICILIO = Regex("^[A-Za-z0-9 #/.-]+$")
 
     fun validarObligatorio(valor: String): String? {
         return if (valor.isBlank()) MENSAJE_OBLIGATORIO else null
@@ -61,11 +62,47 @@ object clsValidaciones {
         }
     }
 
+    // v12: campo opcional (los 5 textos médicos). Vacío = válido.
+    fun validarOpcional(valor: String, maximo: Int): String? {
+        return if (valor.trim().length > maximo) "Admite como máximo $maximo caracteres." else null
+    }
+
+    // v12: número exterior del domicilio: 12, 45-B, S/N
+    fun validarNumeroDomicilio(numero: String): String? {
+        validarTexto(numero, 15)?.let { return it }
+        return if (!REGEX_NUMERO_DOMICILIO.matches(numero.trim()))
+            "Usa números, letras, «#», «/» o «-» (por ejemplo 12, 45-B o S/N)."
+        else null
+    }
+
     fun validarPeso(peso: String): String? =
         validarDecimal(peso, 1.0, 500.0, "El peso debe estar entre 1 y 500 kg.")
 
     fun validarEstatura(estatura: String): String? =
         validarDecimal(estatura, 0.30, 2.50, "La estatura debe estar entre 0.30 y 2.50 m.")
+
+    // v12: los 10 datos médicos en este orden: tipo de sangre, peso, estatura,
+    // alergias, enfermedades, medicamentos, cirugías, antecedentes, tabaquismo y alcohol.
+    // Los 5 textos son opcionales; los demás, obligatorios.
+    fun validarDatosMedicos(
+        tipoSangre: String, peso: String, estatura: String,
+        alergias: String, enfermedades: String, medicamentos: String,
+        cirugias: String, antecedentes: String, tabaquismo: String, alcohol: String
+    ): List<String?> = listOf(
+        validarObligatorio(tipoSangre),
+        validarPeso(peso),
+        validarEstatura(estatura),
+        validarOpcional(alergias, 255),
+        validarOpcional(enfermedades, 255),
+        validarOpcional(medicamentos, 255),
+        validarOpcional(cirugias, 255),
+        validarOpcional(antecedentes, 255),
+        validarObligatorio(tabaquismo),
+        validarObligatorio(alcohol)
+    )
+
+    // "72,5" → 72.5 (solo se llama después de validar)
+    fun aDecimal(valor: String): Double = valor.trim().replace(',', '.').toDouble()
 
     fun validarUsuario(usuario: String): String? {
         validarObligatorio(usuario)?.let { return it }

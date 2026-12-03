@@ -82,6 +82,19 @@ interface apiService {
     @GET("obtener_detalle_cita.php")
     suspend fun obtenerDetalleCita(@Query("id_cita") idCita: Int): Response<dataRespuesta<dataCita>>
 
+    @GET("obtener_codigo_postal.php")
+    suspend fun obtenerCodigoPostal(@Query("cp") cp: String): Response<dataRespuesta<dataCodigoPostal>>
+
+    @POST("completar_registro.php")
+    suspend fun completarRegistro(@Body datos: dataCompletarRegistroPeticion): Response<dataRespuesta<dataRegistroCompleto>>
+
+    @GET("obtener_datos_medicos.php")
+    suspend fun obtenerDatosMedicos(): Response<dataRespuesta<dataHistorialMedico>>
+
+    @POST("actualizar_datos_medicos.php")
+    suspend fun actualizarDatosMedicos(@Body datos: dataDatosMedicosPeticion): Response<dataRespuesta<Any>>
+
+
     //Panel del Medico
 
     @GET("obtener_panel_medico.php")
