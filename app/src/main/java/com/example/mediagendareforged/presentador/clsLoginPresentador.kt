@@ -1,6 +1,5 @@
 package com.example.mediagendareforged.presentador
 
-import android.util.Log
 import com.example.mediagendareforged.conexion.retrofitCliente
 import com.example.mediagendareforged.modelo.clsAutentificacionModelo
 import com.example.mediagendareforged.vista.LoginActivity
@@ -33,7 +32,7 @@ class clsLoginPresentador(private val vista: LoginActivity) {
 
                 when {
                     resultado.status == retrofitCliente.EXITO && sesion != null -> {
-                        Log.d("MediAgenda", "Sesión iniciada: rol=${sesion.rol}, nombre=${sesion.nombre}")
+
                         when {
                             // v12: el paciente solo creó su cuenta → completar registro
                             sesion.rol == "paciente" && !sesion.registroCompleto -> vista.abrirCompletarRegistro()
