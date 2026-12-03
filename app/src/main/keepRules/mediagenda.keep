@@ -1,0 +1,11 @@
+# MediAgenda — reglas de R8 para la compilación release (AGP 9.3, DSL optimization)
+# Gson llena por reflexión las data class de "modelo" con las respuestas de la API.
+# Si R8 renombra o quita sus campos o su constructor, las listas llegan vacías.
+-keep class com.example.mediagendareforged.modelo.data* {
+    <init>(...);
+    <fields>;
+}
+
+# Gson y Retrofit necesitan los tipos genéricos (dataRespuesta<List<dataCita>>)
+# y las anotaciones @SerializedName en tiempo de ejecución.
+-keepattributes Signature, RuntimeVisibleAnnotations, AnnotationDefault, InnerClasses, EnclosingMethod

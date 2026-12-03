@@ -115,6 +115,7 @@ class PanelMedicoActivity : AppCompatActivity() {
                 startActivity(intent)
             }
         }
+        txtSinCitas.setOnClickListener { presentador.cargarPanel() }
         lytAccesoAgenda.setOnClickListener { clsNavegacion.abrirDestinoMedico(this, AgendaActivity::class.java) }
         navAgenda.setOnClickListener { clsNavegacion.abrirDestinoMedico(this, AgendaActivity::class.java) }
         lytAccesoPacientes.setOnClickListener { clsNavegacion.abrirDestinoMedico(this, MisPacientesActivity::class.java) }
@@ -152,6 +153,14 @@ class PanelMedicoActivity : AppCompatActivity() {
     fun mostrarSinCitas() {
         idSiguienteCita = 0
         lytSiguienteCita.visibility = View.GONE
+        txtSinCitas.text = getString(R.string.panel_sin_citas)
+        txtSinCitas.visibility = View.VISIBLE
+    }
+
+    fun mostrarErrorCitas(mensaje: String) {
+        idSiguienteCita = 0
+        lytSiguienteCita.visibility = View.GONE
+        txtSinCitas.text = getString(R.string.medico_error_citas, mensaje)
         txtSinCitas.visibility = View.VISIBLE
     }
 

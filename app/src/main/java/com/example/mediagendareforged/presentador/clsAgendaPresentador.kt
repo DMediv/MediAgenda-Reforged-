@@ -72,7 +72,9 @@ class clsAgendaPresentador(private val vista: AgendaActivity) {
                         vista.mostrarCalendario(construirDias())
                     }
                     resultado.status == retrofitCliente.SESION_EXPIRADA -> vista.abrirSesionExpirada()
+                    resultado.status != retrofitCliente.SIN_CONEXION -> vista.mostrarAviso(resultado.message)
                 }
+
             }
         }
     }
@@ -97,7 +99,7 @@ class clsAgendaPresentador(private val vista: AgendaActivity) {
                     }
                     resultado.status == retrofitCliente.SESION_EXPIRADA -> vista.abrirSesionExpirada()
                     resultado.status == retrofitCliente.SIN_CONEXION -> vista.abrirSinConexion()
-                    else -> vista.mostrarAviso(resultado.message)
+                    else -> vista.mostrarSinCitasDia(titulo, resultado.message)
                 }
             }
         }

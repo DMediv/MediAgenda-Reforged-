@@ -95,7 +95,7 @@ class MisPacientesActivity : AppCompatActivity() {
         mostrarVacio(getString(R.string.pacientes_sin_resultados))
     }
 
-    private fun mostrarVacio(mensaje: String) {
+    fun mostrarVacio(mensaje: String) {
         adaptador.actualizar(emptyList())
         rcvPacientes.visibility = View.GONE
         txtVacio.text = mensaje

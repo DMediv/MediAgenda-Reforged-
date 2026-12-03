@@ -26,8 +26,10 @@ class MediAgendaApp : Application() {
                 val minutos = (SystemClock.elapsedRealtime() - momentoSegundoPlano) / 60_000
                 if (minutos >= MINUTOS_SEGUNDO_PLANO) {
                     retrofitCliente.token = ""
+                    retrofitCliente.rol = ""
                     clsNavegacion.abrirSesionExpirada(this@MediAgendaApp)
                 }
+
             }
         })
 

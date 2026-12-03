@@ -1,6 +1,7 @@
 import java.util.Properties
 plugins {
     alias(libs.plugins.android.application)
+
 }
 
 val archivoFirma = rootProject.file("keystore.properties")
@@ -21,6 +22,9 @@ android {
         targetSdk = 37
         versionCode = 1
         versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1"
+
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

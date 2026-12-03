@@ -95,6 +95,8 @@
     <string name="panel_sin_citas">No tienes citas próximas.</string>
     <string name="panel_agenda">Agenda</string>
     <string name="panel_mis_pacientes">Mis pacientes</string>
+    <string name="medico_error_citas">%1$s Toca aquí para intentar de nuevo.</string>
+
 
     <string name="detalle_titulo">Detalle de cita</string>
     <string name="detalle_paciente">Paciente</string>
