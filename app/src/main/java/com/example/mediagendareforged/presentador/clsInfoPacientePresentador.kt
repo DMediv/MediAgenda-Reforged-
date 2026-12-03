@@ -35,7 +35,7 @@ class clsInfoPacientePresentador(private val vista: InfoPacienteActivity) {
                             "${clsFechas.fechaCompleta(p.fechaNacimiento)} (${p.edad} años)",
                             p.genero,
                             p.telefono,
-                            "${p.direccion}, ${p.ciudad}, ${p.estado}, C.P. ${p.codigoPostal}",
+                            p.direccion,
                             p.correo
                         )
 

@@ -111,12 +111,14 @@
         style="@style/Campo"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="@dimen/separacion_campos">
+        android:layout_marginBottom="@dimen/separacion_campos"
+        app:helperText="@string/leyenda_opcional">
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/txtAlergias"
             style="@style/CampoTexto"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:hint="@string/hint_alergias"
             android:inputType="textMultiLine|textCapSentences"
             android:maxLength="255" />
     </com.google.android.material.textfield.TextInputLayout>
@@ -132,12 +134,14 @@
         style="@style/Campo"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="@dimen/separacion_campos">
+        android:layout_marginBottom="@dimen/separacion_campos"
+        app:helperText="@string/leyenda_opcional">
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/txtEnfermedades"
             style="@style/CampoTexto"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:hint="@string/hint_enfermedades"
             android:inputType="textMultiLine|textCapSentences"
             android:maxLength="255" />
     </com.google.android.material.textfield.TextInputLayout>
@@ -153,12 +157,14 @@
         style="@style/Campo"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="@dimen/separacion_campos">
+        android:layout_marginBottom="@dimen/separacion_campos"
+        app:helperText="@string/leyenda_opcional">
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/txtMedicamentos"
             style="@style/CampoTexto"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:hint="@string/hint_medicamentos"
             android:inputType="textMultiLine|textCapSentences"
             android:maxLength="255" />
     </com.google.android.material.textfield.TextInputLayout>
@@ -174,12 +180,14 @@
         style="@style/Campo"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="@dimen/separacion_campos">
+        android:layout_marginBottom="@dimen/separacion_campos"
+        app:helperText="@string/leyenda_opcional">
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/txtCirugias"
             style="@style/CampoTexto"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:hint="@string/hint_cirugias"
             android:inputType="textMultiLine|textCapSentences"
             android:maxLength="255" />
     </com.google.android.material.textfield.TextInputLayout>
@@ -195,12 +203,14 @@
         style="@style/Campo"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="@dimen/separacion_campos">
+        android:layout_marginBottom="@dimen/separacion_campos"
+        app:helperText="@string/leyenda_opcional">
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/txtAntecedentes"
             style="@style/CampoTexto"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:hint="@string/hint_antecedentes"
             android:inputType="textMultiLine|textCapSentences"
             android:maxLength="255" />
     </com.google.android.material.textfield.TextInputLayout>
@@ -248,12 +258,4 @@
             app:simpleItems="@array/lista_alcohol" />
     </com.google.android.material.textfield.TextInputLayout>
 
-    <TextView
-        style="@style/Texto.Secundario"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="@drawable/aviso_info"
-        android:padding="12dp"
-        android:text="@string/aviso_historial"
-        android:textColor="@color/negro" />
 </LinearLayout>

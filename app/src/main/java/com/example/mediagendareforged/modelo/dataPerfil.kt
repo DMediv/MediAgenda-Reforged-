@@ -13,6 +13,11 @@ data class dataPerfil(
     @SerializedName("ciudad") val ciudad: String = "",
     @SerializedName("estado") val estado: String = "",
     @SerializedName("direccion") val direccion: String = "",
+    @SerializedName("calle") val calle: String = "",
+    @SerializedName("numero") val numero: String = "",
+    @SerializedName("colonia") val colonia: String = "",
+    @SerializedName("direccion_completa") val direccionCompleta: String = "",
     @SerializedName("correo") val correo: String = "",
     @SerializedName("usuario") val usuario: String = ""
 )
+

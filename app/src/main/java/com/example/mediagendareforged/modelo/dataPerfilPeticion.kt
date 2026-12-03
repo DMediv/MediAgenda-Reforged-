@@ -9,8 +9,8 @@ data class dataPerfilPeticion(
     @SerializedName("genero") val genero: String = "",
     @SerializedName("telefono") val telefono: String = "",
     @SerializedName("codigo_postal") val codigoPostal: String = "",
-    @SerializedName("ciudad") val ciudad: String = "",
-    @SerializedName("estado") val estado: String = "",
-    @SerializedName("direccion") val direccion: String = "",
+    @SerializedName("calle") val calle: String = "",
+    @SerializedName("numero") val numero: String = "",
+    @SerializedName("colonia") val colonia: String = "",
     @SerializedName("correo") val correo: String = ""
 )
