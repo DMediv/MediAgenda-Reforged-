@@ -8,5 +8,8 @@ data class dataSesion(
     @SerializedName("id_paciente") val idPaciente: Int? = null,
     @SerializedName("id_medico") val idMedico: Int? = null,
     @SerializedName("nombre") val nombre: String = "",
-    @SerializedName("especialidad") val especialidad: String? = null
+    @SerializedName("especialidad") val especialidad: String? = null,
+    @SerializedName("registro_completo") val registroCompleto: Boolean = true
 )
+
+

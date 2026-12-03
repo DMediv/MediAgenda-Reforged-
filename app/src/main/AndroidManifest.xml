@@ -46,6 +46,15 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
+            android:name=".vista.CompletarRegistroActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".vista.EditarDatosMedicosActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
             android:name=".vista.DetalleCitaMedicoActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
@@ -89,6 +98,7 @@
             android:name=".vista.RecuperarContrasenaActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+
 
     </application>
 

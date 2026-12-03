@@ -28,6 +28,7 @@ class InformacionPersonalActivity : AppCompatActivity() {
     private lateinit var txtUsuario: TextView
     private lateinit var lytDatos: LinearLayout
     private lateinit var btnEditar: AppCompatButton
+    private lateinit var btnDatosMedicos: AppCompatButton
     private lateinit var prgCargando: ProgressBar
     private lateinit var navInicio: LinearLayout
     private lateinit var navMisCitas: LinearLayout
@@ -64,6 +65,7 @@ class InformacionPersonalActivity : AppCompatActivity() {
         txtUsuario = findViewById(R.id.txtUsuario)
         lytDatos = findViewById(R.id.lytDatos)
         btnEditar = findViewById(R.id.btnEditar)
+        btnDatosMedicos = findViewById(R.id.btnDatosMedicos)
         prgCargando = findViewById(R.id.prgCargando)
         navInicio = findViewById(R.id.navInicio)
         navMisCitas = findViewById(R.id.navMisCitas)
@@ -76,8 +78,11 @@ class InformacionPersonalActivity : AppCompatActivity() {
         btnEditar.setOnClickListener {
             startActivity(Intent(this, EditarInformacionActivity::class.java))
         }
+        btnDatosMedicos.setOnClickListener {
+            startActivity(Intent(this, EditarDatosMedicosActivity::class.java))
+        }
+
         navInicio.setOnClickListener { clsNavegacion.abrirPanelPaciente(this) }
-        // Provisional: se conectan cuando existan esas pantallas
         navMisCitas.setOnClickListener { clsNavegacion.abrirDestinoPaciente(this, MisCitasActivity::class.java) }
         navAgendar.setOnClickListener { clsNavegacion.abrirDestinoPaciente(this, AgendarCitaActivity::class.java) }
         navHistorial.setOnClickListener { clsNavegacion.abrirDestinoPaciente(this, HistorialCitasActivity::class.java) }

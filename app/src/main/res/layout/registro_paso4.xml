@@ -24,6 +24,27 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginBottom="4dp"
+        android:text="@string/campo_correo" />
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/tilCorreo"
+        style="@style/Campo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/separacion_campos">
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/txtCorreo"
+            style="@style/CampoTexto"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="textEmailAddress"
+            android:maxLength="100" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <TextView
+        style="@style/Texto.Etiqueta"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="4dp"
         android:text="@string/campo_usuario" />
     <com.google.android.material.textfield.TextInputLayout
         android:id="@+id/tilUsuario"

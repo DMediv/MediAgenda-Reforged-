@@ -102,6 +102,12 @@ class LoginActivity : AppCompatActivity() {
         clsNavegacion.abrirSinConexion(this)
     }
 
+    fun abrirCompletarRegistro() {
+        txtContrasena.setText("")
+        startActivity(Intent(this, CompletarRegistroActivity::class.java))
+    }
+
+
     fun abrirPanelPaciente(nombre: String) {
         abrirPanel(Intent(this, PanelPacienteActivity::class.java), nombre)
     }

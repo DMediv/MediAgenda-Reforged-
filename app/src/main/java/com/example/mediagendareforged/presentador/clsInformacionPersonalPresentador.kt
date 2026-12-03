@@ -29,7 +29,7 @@ class clsInformacionPersonalPresentador(private val vista: InformacionPersonalAc
                             clsFechas.fechaCompleta(p.fechaNacimiento),
                             p.genero,
                             p.telefono,
-                            "${p.direccion}, ${p.ciudad}, ${p.estado}, C.P. ${p.codigoPostal}",
+                            p.direccionCompleta,
                             p.correo
                         )
                     }

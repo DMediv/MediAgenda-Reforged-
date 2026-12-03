@@ -25,13 +25,13 @@
 
     <string name="paso_personales">Datos personales</string>
     <string name="paso_contacto">Contacto</string>
-    <string name="paso_historial">Historial médico</string>
+    <string name="paso_historial">Datos Medicos</string>
     <string name="paso_cuenta">Cuenta</string>
 
     <string name="desc_personales">Escribe tus datos tal como aparecen en tu identificación.</string>
     <string name="desc_contacto">Usaremos estos datos para comunicarnos contigo.</string>
-    <string name="desc_historial">Esta información ayuda a tu médico a atenderte mejor.</string>
-    <string name="desc_cuenta">Crea el usuario y la contraseña con los que iniciarás sesión.</string>
+    <string name="desc_historial">Ayuda a tu médico a atenderte mejor. Puedes omitir esta etapa y llenarla después en «Información personal»</string>
+    <string name="desc_cuenta">Escribe tu correo y crea el usuario y la contraseña con los que iniciarás sesión.</string>
 
     <string name="campo_nombres">Nombre(s)</string>
     <string name="campo_apellidos">Apellido(s)</string>
@@ -55,12 +55,29 @@
     <string name="campo_antecedentes">Antecedentes familiares</string>
     <string name="campo_tabaquismo">Tabaquismo</string>
     <string name="campo_alcohol">Consumo de alcohol</string>
-    <string name="aviso_historial">Solo los médicos con los que tengas una cita pueden ver estos datos. No podrás editarlos después del registro. Si un dato no aplica, escribe «Ninguna».</string>
+    <string name="aviso_historial">.</string>
 
     <string name="campo_usuario">Usuario</string>
     <string name="campo_contrasena">Contraseña</string>
     <string name="campo_confirmacion">Confirmar contraseña</string>
-    <string name="aviso_cuenta">Usa de 4 a 50 caracteres en el usuario y al menos 8 en la contraseña. Al pulsar «Registrar» se creará tu cuenta con los datos capturados.</string>
+    <string name="completar_titulo">Completar registro</string>
+    <string name="completar_paso_n">Paso %1$d de 3</string>
+    <string name="completar_terminar">Terminar</string>
+    <string name="completar_omitir">Omitir</string>
+    <string name="campo_municipio">Municipio</string>
+    <string name="campo_colonia">Colonia</string>
+    <string name="campo_calle">Calle</string>
+    <string name="campo_numero">Número</string>
+    <string name="hint_codigo_postal">Ej. 43000</string>
+    <string name="hint_numero">Ej. 12 o S/N</string>
+    <string name="hint_alergias">Ej. Penicilina, polen</string>
+    <string name="hint_enfermedades">Ej. Diabetes tipo 2, hipertensión</string>
+    <string name="hint_medicamentos">Ej. Metformina 850 mg cada 12 h</string>
+    <string name="hint_cirugias">Ej. Apendicectomía (2015)</string>
+    <string name="hint_antecedentes">Ej. Diabetes (padre)</string>
+    <string name="leyenda_opcional">Opcional: puedes dejarlo vacío.</string>
+    <string name="datos_medicos_titulo">Datos médicos</string>
+    <string name="aviso_cuenta">Usa de 4 a 50 caracteres en el usuario y al menos 8 en la contraseña. Después de crear tu cuenta, inicia sesión para completar tu registro.</string>
 
     <string name="desc_regresar">Regresar</string>
     <string name="formato_fecha">DD/MM/AAAA</string>
