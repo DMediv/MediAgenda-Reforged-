@@ -1,5 +1,4 @@
 package com.example.mediagendareforged.vista
-
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
@@ -33,6 +32,11 @@ class DetalleCitaActivity : AppCompatActivity() {
     private lateinit var lytBotones: LinearLayout
     private lateinit var btnReprogramar: AppCompatButton
     private lateinit var btnCancelarCita: AppCompatButton
+    private lateinit var lytConsulta: LinearLayout
+    private lateinit var txtDiagnostico: TextView
+    private lateinit var txtEnfermedades: TextView
+    private lateinit var lytTratamiento: LinearLayout
+    private lateinit var txtSinTratamiento: TextView
     private lateinit var prgCargando: ProgressBar
     private lateinit var navInicio: LinearLayout
     private lateinit var navAgendar: LinearLayout
@@ -82,6 +86,11 @@ class DetalleCitaActivity : AppCompatActivity() {
         lytBotones = findViewById(R.id.lytBotones)
         btnReprogramar = findViewById(R.id.btnReprogramar)
         btnCancelarCita = findViewById(R.id.btnCancelarCita)
+        lytConsulta = findViewById(R.id.lytConsulta)
+        txtDiagnostico = findViewById(R.id.txtDiagnostico)
+        txtEnfermedades = findViewById(R.id.txtEnfermedades)
+        lytTratamiento = findViewById(R.id.lytTratamiento)
+        txtSinTratamiento = findViewById(R.id.txtSinTratamiento)
         prgCargando = findViewById(R.id.prgCargando)
         navInicio = findViewById(R.id.navInicio)
         navAgendar = findViewById(R.id.navAgendar)
@@ -94,7 +103,6 @@ class DetalleCitaActivity : AppCompatActivity() {
         btnCancelarCita.setOnClickListener { mostrarDialogoCancelar() }
         navInicio.setOnClickListener { clsNavegacion.abrirPanelPaciente(this) }
         navPerfil.setOnClickListener { clsNavegacion.abrirDestinoPaciente(this, InformacionPersonalActivity::class.java) }
-        // Provisional: Reprogramar abre "Agendar cita" (paso 2); se conecta en esa guía
         btnReprogramar.setOnClickListener { abrirReprogramar() }
         navAgendar.setOnClickListener { clsNavegacion.abrirDestinoPaciente(this, AgendarCitaActivity::class.java) }
         navHistorial.setOnClickListener { clsNavegacion.abrirDestinoPaciente(this, HistorialCitasActivity::class.java) }
@@ -121,14 +129,44 @@ class DetalleCitaActivity : AppCompatActivity() {
         scrContenido.visibility = View.VISIBLE
     }
 
-    // activa: Programada o Reprogramada. Si no lo es, no hay aviso ni botones.
     fun mostrarAcciones(activa: Boolean, puedeReprogramar: Boolean,
-                        puedeCancelar: Boolean, yaReprogramada: Boolean) {
-        lytAviso.visibility = if (activa) View.VISIBLE else View.GONE
+                        puedeCancelar: Boolean, yaReprogramada: Boolean,
+                        canceladaPorMedico: Boolean) {
+        lytAviso.visibility = if (activa || canceladaPorMedico) View.VISIBLE else View.GONE
         lytBotones.visibility = if (activa) View.VISIBLE else View.GONE
-        txtAviso.setText(if (yaReprogramada) R.string.cita_aviso_reprogramada else R.string.cita_aviso_reglas)
-        btnReprogramar.isEnabled = puedeReprogramar      // deshabilitado = gris (estilo "No disponible")
+        txtAviso.setText(
+            when {
+                canceladaPorMedico -> R.string.cita_aviso_cancelada_medico
+                yaReprogramada -> R.string.cita_aviso_reprogramada
+                else -> R.string.cita_aviso_reglas
+            }
+        )
+        btnReprogramar.isEnabled = puedeReprogramar
         btnCancelarCita.isEnabled = puedeCancelar
+    }
+
+
+    fun mostrarConsulta(diagnostico: String, enfermedades: String, tratamiento: List<Pair<String, String>>) {
+        txtDiagnostico.text = diagnostico
+        txtEnfermedades.text = enfermedades
+        txtEnfermedades.visibility = if (enfermedades.isEmpty()) View.GONE else View.VISIBLE
+
+        lytTratamiento.removeAllViews()
+        tratamiento.forEach { (medicamento, indicaciones) ->
+            val fila = layoutInflater.inflate(R.layout.fila_dato, lytTratamiento, false)
+            fila.findViewById<TextView>(R.id.txtEtiquetaDato).text = medicamento
+            fila.findViewById<TextView>(R.id.txtValorDato).text = indicaciones
+            if (lytTratamiento.childCount == 0) {
+                fila.findViewById<View>(R.id.vDivisor).visibility = View.GONE
+            }
+            lytTratamiento.addView(fila)
+        }
+        txtSinTratamiento.visibility = if (tratamiento.isEmpty()) View.VISIBLE else View.GONE
+        lytConsulta.visibility = View.VISIBLE
+    }
+
+    fun ocultarConsulta() {
+        lytConsulta.visibility = View.GONE
     }
 
     fun prepararDialogo(fecha: String, medico: String) {
@@ -136,7 +174,6 @@ class DetalleCitaActivity : AppCompatActivity() {
         medicoDialogo = medico
     }
 
-    // P6: diálogo sobre la pantalla oscurecida
     private fun mostrarDialogoCancelar() {
         val vistaDialogo = layoutInflater.inflate(R.layout.dialogo_cancelar_cita, null)
         vistaDialogo.findViewById<TextView>(R.id.txtDialogoFecha).text = fechaDialogo
@@ -145,7 +182,7 @@ class DetalleCitaActivity : AppCompatActivity() {
         val dialogo = AlertDialog.Builder(this)
             .setView(vistaDialogo)
             .create()
-        // Fondo transparente para que solo se vea nuestra tarjeta; el resto se oscurece al 50 %
+
         dialogo.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
         dialogo.window?.setDimAmount(0.5f)
 
@@ -192,8 +229,8 @@ class DetalleCitaActivity : AppCompatActivity() {
 
 
     fun citaCancelada(mensaje: String) {
-        mostrarAviso(mensaje)          // "Cita cancelada"
-        finish()                       // Mis citas se recarga sola en onResume
+        mostrarAviso(mensaje)
+        finish()
     }
 
     fun mostrarErrorYCerrar(mensaje: String) {
@@ -213,3 +250,4 @@ class DetalleCitaActivity : AppCompatActivity() {
         clsNavegacion.abrirSesionExpirada(this)
     }
 }
+

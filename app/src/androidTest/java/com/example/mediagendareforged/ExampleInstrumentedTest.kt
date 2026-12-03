@@ -19,6 +19,6 @@ class ExampleInstrumentedTest {
     fun useAppContext() {
         // Context of the app under test.
         val appContext = InstrumentationRegistry.getInstrumentation().targetContext
-        assertEquals("com.example.mediagendareforged", appContext.packageName)
+        assertEquals("mx.edu.uthh.mediagenda", appContext.packageName)
     }
 }

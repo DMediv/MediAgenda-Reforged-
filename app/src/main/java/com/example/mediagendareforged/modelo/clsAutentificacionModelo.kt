@@ -10,6 +10,7 @@ class clsAutentificacionModelo {
 
         if (resultado.status == retrofitCliente.EXITO && resultado.data != null) {
             retrofitCliente.token = resultado.data.token
+            retrofitCliente.rol = resultado.data.rol
         }
         return resultado
     }
@@ -32,13 +33,15 @@ class clsAutentificacionModelo {
         }
     }
 
-    suspend fun cerrarSesion(): dataRespuesta<Any> {
+    suspend fun cerrarSesion(tokenFcm: String? = null): dataRespuesta<Any> {
         val resultado = retrofitCliente.llamar {
-            retrofitCliente.api.cerrarSesion()
+            retrofitCliente.api.cerrarSesion(dataDispositivoPeticion(tokenFcm))
         }
         retrofitCliente.token = ""
+        retrofitCliente.rol = ""
         return resultado
     }
+
     suspend fun solicitarCodigo(correo: String): dataRespuesta<Any> {
         return retrofitCliente.llamar {
             retrofitCliente.api.solicitarCodigo(dataCorreoPeticion(correo))

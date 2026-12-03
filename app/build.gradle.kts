@@ -16,7 +16,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.example.mediagendareforged"
+        applicationId = "mx.edu.uthh.mediagenda"
         minSdk = 24
         targetSdk = 37
         versionCode = 1
@@ -72,4 +72,8 @@ dependencies {
     implementation(libs.glide)
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.androidx.lifecycle.process)
+
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.messaging)
+
 }

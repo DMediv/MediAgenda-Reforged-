@@ -10,6 +10,12 @@ import kotlinx.coroutines.withContext
 
 class clsDetalleCitaPresentador(private val vista: DetalleCitaActivity) {
 
+    companion object {
+        const val ESTADO_AGENDADA = "Agendada"
+        const val ESTADO_REPROGRAMADA = "Reprogramada"
+        const val ESTADO_CANCELADA = "Cancelada"
+    }
+
     private val modelo = clsPacienteModelo()
 
     fun cargarDetalle(idCita: Int) {
@@ -38,13 +44,32 @@ class clsDetalleCitaPresentador(private val vista: DetalleCitaActivity) {
                             cita.estado
                         )
 
-                        val activa = cita.estado == "Programada" || cita.estado == "Reprogramada"
+                        val activa = cita.estado == ESTADO_AGENDADA || cita.estado == ESTADO_REPROGRAMADA
                         vista.mostrarAcciones(
                             activa,
                             cita.puedeReprogramar == true,
                             cita.puedeCancelar == true,
-                            cita.estado == "Reprogramada"
+                            cita.estado == ESTADO_REPROGRAMADA,
+                            cita.estado == ESTADO_CANCELADA && cita.canceladaPor == "medico"
                         )
+
+                        val consulta = cita.consulta
+                        if (consulta == null) {
+                            vista.ocultarConsulta()
+                        } else {
+                            vista.mostrarConsulta(
+                                consulta.diagnostico,
+                                consulta.enfermedades.joinToString("\n") { "• $it" },
+                                consulta.tratamiento.map { receta ->
+                                    val detalle = listOf(receta.dosis, receta.via, receta.frecuencia, receta.duracion)
+                                        .filter { it.isNotBlank() }
+                                        .joinToString(" · ")
+                                    val texto = if (receta.indicaciones.isBlank()) detalle
+                                    else "$detalle\n${receta.indicaciones}"
+                                    Pair(receta.medicamento, texto)
+                                }
+                            )
+                        }
 
                         vista.prepararDialogo("${clsFechas.fechaCorta(cita.fecha)}, ${cita.hora}", cita.medico)
                         vista.prepararReprogramar(
@@ -81,3 +106,4 @@ class clsDetalleCitaPresentador(private val vista: DetalleCitaActivity) {
         }
     }
 }
+

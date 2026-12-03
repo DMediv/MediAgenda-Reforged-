@@ -21,7 +21,8 @@ interface apiService {
     suspend fun registrarPaciente(@Body datos: dataRegistroPeticion): Response<dataRespuesta<dataRegistro>>
 
     @POST("cerrar_sesion.php")
-    suspend fun cerrarSesion(): Response<dataRespuesta<Any>>
+    suspend fun cerrarSesion(@Body datos: dataDispositivoPeticion): Response<dataRespuesta<Any>>
+
 
     @POST("solicitar_codigo.php")
     suspend fun solicitarCodigo(@Body datos: dataCorreoPeticion): Response<dataRespuesta<Any>>
@@ -108,4 +109,14 @@ interface apiService {
         @Query("id_paciente") idPaciente: Int,
         @Query("ambito") ambito: String
     ): Response<dataRespuesta<List<dataCita>>>
+
+    @POST("registrar_dispositivo.php")
+    suspend fun registrarDispositivo(@Body datos: dataDispositivoPeticion): Response<dataRespuesta<Any>>
+
+    @GET("obtener_notificaciones.php")
+    suspend fun obtenerNotificaciones(): Response<dataRespuesta<dataNotificaciones>>
+
+    @POST("actualizar_notificaciones.php")
+    suspend fun actualizarNotificaciones(@Body datos: dataLeerNotificacionPeticion): Response<dataRespuesta<Any>>
+
 }
