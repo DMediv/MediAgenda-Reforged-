@@ -42,7 +42,7 @@ class clsPanelPacientePresentador(private val vista: PanelPacienteActivity) {
                 val lista = citas.data
                 when {
                     citas.status == retrofitCliente.EXITO && lista != null -> {
-                        val proxima = lista.firstOrNull()
+                        val proxima = lista.firstOrNull { !clsFechas.yaEmpezo(it.fecha, it.hora) }
                         if (proxima == null) {
                             vista.mostrarSinCitas()
                         } else {
@@ -59,7 +59,7 @@ class clsPanelPacientePresentador(private val vista: PanelPacienteActivity) {
                     }
                     citas.status == retrofitCliente.SESION_EXPIRADA -> vista.abrirSesionExpirada()
                     citas.status == retrofitCliente.SIN_CONEXION -> vista.abrirSinConexion()
-                    else -> vista.mostrarAviso(citas.message)
+                    else -> vista.mostrarErrorCitas(citas.message)
                 }
             }
         }
