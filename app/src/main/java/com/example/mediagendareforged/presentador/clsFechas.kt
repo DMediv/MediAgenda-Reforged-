@@ -63,6 +63,15 @@ object clsFechas {
         return "$dia de ${MESES_LARGOS[mes - 1]} de $anio"
     }
 
+    fun yaEmpezo(fecha: String, hora: String): Boolean {
+        if (fecha.length < 10 || hora.length < 5) return false
+        val c = Calendar.getInstance()
+        val ahora = String.format(Locale.ROOT, "%04d-%02d-%02d %02d:%02d",
+            c.get(Calendar.YEAR), c.get(Calendar.MONTH) + 1, c.get(Calendar.DAY_OF_MONTH),
+            c.get(Calendar.HOUR_OF_DAY), c.get(Calendar.MINUTE))
+        return "${fecha.substring(0, 10)} ${hora.substring(0, 5)}" < ahora
+    }
+
     fun hoy(): String {
         val c = Calendar.getInstance()
         return String.format(Locale.ROOT, "%04d-%02d-%02d",

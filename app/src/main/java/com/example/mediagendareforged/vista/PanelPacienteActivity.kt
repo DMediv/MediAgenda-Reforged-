@@ -117,6 +117,7 @@ class PanelPacienteActivity : AppCompatActivity() {
                 startActivity(intent)
             }
         }
+        txtSinCitas.setOnClickListener { presentador.cargarPanel() }
         lytAccesoMisCitas.setOnClickListener { clsNavegacion.abrirDestinoPaciente(this, MisCitasActivity::class.java) }
         navMisCitas.setOnClickListener { clsNavegacion.abrirDestinoPaciente(this, MisCitasActivity::class.java) }
         lytAccesoInfo.setOnClickListener { clsNavegacion.abrirDestinoPaciente(this, InformacionPersonalActivity::class.java) }
@@ -153,8 +154,17 @@ class PanelPacienteActivity : AppCompatActivity() {
     fun mostrarSinCitas() {
         idProximaCita = 0
         lytProximaCita.visibility = View.GONE
+        txtSinCitas.text = getString(R.string.panel_sin_citas)
         txtSinCitas.visibility = View.VISIBLE
     }
+
+    fun mostrarErrorCitas(mensaje: String) {
+        idProximaCita = 0
+        lytProximaCita.visibility = View.GONE
+        txtSinCitas.text = getString(R.string.panel_error_citas, mensaje)
+        txtSinCitas.visibility = View.VISIBLE
+    }
+
 
     fun mostrarNoLeidas(total: Int) {
         txtNoLeidas.text = if (total > 99) "99+" else total.toString()
