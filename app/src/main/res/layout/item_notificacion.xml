@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v12: un aviso de la lista de notificaciones -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/separacion_lista"
+    android:background="@drawable/tarjeta"
+    android:foreground="?attr/selectableItemBackground"
+    android:orientation="vertical"
+    android:padding="@dimen/relleno_tarjeta">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+
+        <View
+            android:id="@+id/vNoLeida"
+            android:layout_width="10dp"
+            android:layout_height="10dp"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/punto_cita"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/txtTituloAviso"
+            style="@style/Texto.Bloque"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            tools:text="Cita cancelada" />
+
+        <TextView
+            android:id="@+id/txtFechaAviso"
+            style="@style/Texto.Nota"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/texto_secundario"
+            tools:text="02/12/2026 · 14:50" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/txtMensajeAviso"
+        style="@style/Texto.Cuerpo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        tools:text="Tu cita con el Dr. Carlos Hernández Ruiz a las 10:00 ha sido cancelada. Reagenda por favor." />
+</LinearLayout>

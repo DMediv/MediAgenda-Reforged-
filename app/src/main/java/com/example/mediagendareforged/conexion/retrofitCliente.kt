@@ -22,6 +22,7 @@ object retrofitCliente {
     const val SESION_EXPIRADA = "sesion_expirada"
 
     var token: String = ""
+    var rol: String = ""
 
     private val clienteHttp: OkHttpClient by lazy {
         val registro = HttpLoggingInterceptor().apply {
@@ -73,6 +74,7 @@ object retrofitCliente {
 
             if (respuesta.code() == 401 && token.isNotEmpty()) {
                 token = ""
+                rol = ""
                 return dataRespuesta(status = SESION_EXPIRADA, message = "Tu sesión expiró. Inicia sesión de nuevo.")
             }
             leerRespuesta(respuesta)

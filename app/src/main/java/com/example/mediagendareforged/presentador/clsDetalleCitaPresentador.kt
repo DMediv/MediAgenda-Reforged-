@@ -10,6 +10,12 @@ import kotlinx.coroutines.withContext
 
 class clsDetalleCitaPresentador(private val vista: DetalleCitaActivity) {
 
+    companion object {
+        const val ESTADO_AGENDADA = "Agendada"
+        const val ESTADO_REPROGRAMADA = "Reprogramada"
+        const val ESTADO_CANCELADA = "Cancelada"
+    }
+
     private val modelo = clsPacienteModelo()
 
     fun cargarDetalle(idCita: Int) {
@@ -38,18 +44,34 @@ class clsDetalleCitaPresentador(private val vista: DetalleCitaActivity) {
                             cita.estado
                         )
 
-                        // Botones: solo para citas activas. La API dice si se pueden usar AHORA
-                        val activa = cita.estado == "Programada" || cita.estado == "Reprogramada"
+                        val activa = cita.estado == ESTADO_AGENDADA || cita.estado == ESTADO_REPROGRAMADA
                         vista.mostrarAcciones(
                             activa,
                             cita.puedeReprogramar == true,
                             cita.puedeCancelar == true,
-                            cita.estado == "Reprogramada"
+                            cita.estado == ESTADO_REPROGRAMADA,
+                            cita.estado == ESTADO_CANCELADA && cita.canceladaPor == "medico"
                         )
 
-                        // Texto corto para el diálogo de cancelación: "vie 27 nov, 10:30"
+                        val consulta = cita.consulta
+                        if (consulta == null) {
+                            vista.ocultarConsulta()
+                        } else {
+                            vista.mostrarConsulta(
+                                consulta.diagnostico,
+                                consulta.enfermedades.joinToString("\n") { "• $it" },
+                                consulta.tratamiento.map { receta ->
+                                    val detalle = listOf(receta.dosis, receta.via, receta.frecuencia, receta.duracion)
+                                        .filter { it.isNotBlank() }
+                                        .joinToString(" · ")
+                                    val texto = if (receta.indicaciones.isBlank()) detalle
+                                    else "$detalle\n${receta.indicaciones}"
+                                    Pair(receta.medicamento, texto)
+                                }
+                            )
+                        }
+
                         vista.prepararDialogo("${clsFechas.fechaCorta(cita.fecha)}, ${cita.hora}", cita.medico)
-                        // Datos que necesita "Reprogramar" para abrir Agendar cita en el paso 2
                         vista.prepararReprogramar(
                             cita.idMedico, cita.medico, cita.especialidad,
                             cita.consultorio, cita.ubicacion
@@ -76,12 +98,12 @@ class clsDetalleCitaPresentador(private val vista: DetalleCitaActivity) {
                     retrofitCliente.SESION_EXPIRADA -> vista.abrirSesionExpirada()
                     retrofitCliente.SIN_CONEXION -> vista.abrirSinConexion()
                     else -> {
-                        // p. ej. "Ya no puedes cancelar esta cita porque faltan menos de 3 horas."
                         vista.mostrarAviso(resultado.message)
-                        cargarDetalle(idCita)                      // actualiza estado y botones
+                        cargarDetalle(idCita)
                     }
                 }
             }
         }
     }
 }
+

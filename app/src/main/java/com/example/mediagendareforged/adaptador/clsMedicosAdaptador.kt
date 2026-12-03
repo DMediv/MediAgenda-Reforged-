@@ -9,7 +9,6 @@ import com.example.mediagendareforged.R
 import com.example.mediagendareforged.modelo.dataMedico
 import com.example.mediagendareforged.vista.clsEstilos
 
-// alTocar recibe el médico completo: el siguiente paso necesita su nombre, especialidad y consultorio
 class clsMedicosAdaptador(private val alTocar: (dataMedico) -> Unit) :
     RecyclerView.Adapter<clsMedicosAdaptador.Fila>() {
 
@@ -38,7 +37,6 @@ class clsMedicosAdaptador(private val alTocar: (dataMedico) -> Unit) :
         fila.txtIniciales.text = clsEstilos.iniciales(medico.nombre)
         fila.txtNombre.text = medico.nombre
         fila.txtEspecialidad.text = medico.especialidad
-        // Ficha con el color de la especialidad, sin borde
         clsEstilos.pintarFicha(fila.txtEspecialidad, clsEstilos.colorEspecialidad(medico.especialidad), false)
         fila.txtConsultorio.text = medico.consultorio
         fila.itemView.setOnClickListener { alTocar(medico) }

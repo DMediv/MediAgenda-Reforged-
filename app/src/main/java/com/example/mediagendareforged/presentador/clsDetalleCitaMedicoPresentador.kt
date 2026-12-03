@@ -40,7 +40,7 @@ class clsDetalleCitaMedicoPresentador (private val vista: DetalleCitaMedicoActiv
                     }
                     resultado.status == retrofitCliente.SESION_EXPIRADA -> vista.abrirSesionExpirada()
                     resultado.status == retrofitCliente.SIN_CONEXION -> vista.abrirSinConexion()
-                    else -> vista.mostrarErrorYCerrar(resultado.message)   // p. ej. 404
+                    else -> vista.mostrarErrorYCerrar(resultado.message)
                 }
             }
         }

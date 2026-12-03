@@ -16,7 +16,6 @@ class clsRecuperarContrasenaPresentador(private val vista: RecuperarContrasenaAc
     private var correo = ""
     private var codigo = ""
 
-    // ---------- Paso 1 (A7): correo ----------
     fun enviarCodigo(correoEscrito: String) {
         val correoLimpio = correoEscrito.trim().lowercase()
         val error = clsValidaciones.validarCorreo(correoLimpio)
@@ -107,7 +106,6 @@ class clsRecuperarContrasenaPresentador(private val vista: RecuperarContrasenaAc
                 when {
                     resultado.status == retrofitCliente.EXITO -> vista.contrasenaGuardada(resultado.message)
                     resultado.status == retrofitCliente.SIN_CONEXION -> vista.abrirSinConexion()
-                    // El código venció mientras escribía: regresa al paso 2 para pedir otro
                     resultado.message.contains("código") -> {
                         vista.mostrarPaso(1)
                         vista.limpiarCodigo()

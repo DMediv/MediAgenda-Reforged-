@@ -25,6 +25,37 @@
         android:text="@string/app_nombre_visible"
         android:textColor="@color/azul_primario" />
 
+    <FrameLayout
+        android:layout_width="48dp"
+        android:layout_height="48dp">
+
+        <ImageButton
+            android:id="@+id/btnNotificaciones"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/desc_notificaciones"
+            android:src="@drawable/ic_campana"
+            app:tint="@color/negro" />
+
+        <TextView
+            android:id="@+id/txtNoLeidas"
+            style="@style/Texto.Nota"
+            android:layout_width="wrap_content"
+            android:layout_height="18dp"
+            android:layout_gravity="top|end"
+            android:layout_marginTop="6dp"
+            android:layout_marginEnd="4dp"
+            android:background="@drawable/globo_notificaciones"
+            android:gravity="center"
+            android:importantForAccessibility="no"
+            android:minWidth="18dp"
+            android:paddingStart="4dp"
+            android:paddingEnd="4dp"
+            android:textColor="@color/blanco"
+            android:visibility="gone" />
+    </FrameLayout>
+
     <ImageButton
         android:id="@+id/btnCerrarSesion"
         android:layout_width="48dp"
