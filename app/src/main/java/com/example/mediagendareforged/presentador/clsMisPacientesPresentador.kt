@@ -33,7 +33,7 @@ class clsMisPacientesPresentador(private val vista: MisPacientesActivity) {
                     }
                     resultado.status == retrofitCliente.SESION_EXPIRADA -> vista.abrirSesionExpirada()
                     resultado.status == retrofitCliente.SIN_CONEXION -> vista.abrirSinConexion()
-                    else -> vista.mostrarAviso(resultado.message)
+                    else -> vista.mostrarVacio(resultado.message)
                 }
             }
         }
