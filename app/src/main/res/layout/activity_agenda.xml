@@ -134,6 +134,15 @@
                     android:textColor="@color/texto_secundario" />
             </LinearLayout>
 
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnCancelarCitas"
+                style="@style/Boton.Destructivo"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/alto_boton"
+                android:layout_marginTop="@dimen/separacion_lista"
+                android:enabled="false"
+                android:text="@string/agenda_cancelar_citas" />
+
             <TextView
                 android:id="@+id/txtTituloCitas"
                 style="@style/Texto.Encabezado"

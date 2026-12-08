@@ -45,4 +45,10 @@ class clsMedicoModelo {
             retrofitCliente.api.obtenerAgenda(fecha)
         }
     }
+
+    suspend fun cancelarCitas(fecha: String, ids: List<Int>, motivo: String): dataRespuesta<dataCancelacionMultiple> {
+        return retrofitCliente.llamar {
+            retrofitCliente.api.cancelarCitasMedico(dataCancelarCitasPeticion(fecha, ids, motivo))
+        }
+    }
 }

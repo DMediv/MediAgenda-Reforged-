@@ -1,0 +1,6 @@
+MediAgenda 1.1
+- Registro en dos partes: crear cuenta y completar registro.
+- Estado de cita "Agendada"; el médico marca "Atendida" o "Cancelada" desde MediAgenda Web.
+- Detalle de la cita con diagnóstico y tratamiento.
+- Notificaciones cuando una cita se cancela o se reprograma.
+Reporta cualquier falla al equipo con una captura de pantalla.

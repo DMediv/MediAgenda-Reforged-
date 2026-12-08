@@ -41,16 +41,19 @@ class clsDetalleCitaPresentador(private val vista: DetalleCitaActivity) {
                             clsFechas.rangoHora(cita.hora),
                             cita.consultorio,
                             cita.ubicacion,
-                            cita.estado
+                            cita.estadoVisible()
                         )
 
-                        val activa = cita.estado == ESTADO_AGENDADA || cita.estado == ESTADO_REPROGRAMADA
+                        val activa = (cita.estado == ESTADO_AGENDADA || cita.estado == ESTADO_REPROGRAMADA) &&
+                            !cita.noAsistio()
                         vista.mostrarAcciones(
                             activa,
                             cita.puedeReprogramar == true,
                             cita.puedeCancelar == true,
                             cita.estado == ESTADO_REPROGRAMADA,
-                            cita.estado == ESTADO_CANCELADA && cita.canceladaPor == "medico"
+                            cita.estado == ESTADO_CANCELADA && cita.canceladaPor == "medico",
+                            cita.motivoCancelacion.orEmpty(),
+                            cita.noAsistio()
                         )
 
                         val consulta = cita.consulta

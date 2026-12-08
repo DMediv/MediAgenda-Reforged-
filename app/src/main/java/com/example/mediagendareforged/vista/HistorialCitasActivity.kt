@@ -28,6 +28,7 @@ class HistorialCitasActivity : AppCompatActivity() {
     private lateinit var txtFichaTodas: TextView
     private lateinit var txtFichaAtendidas: TextView
     private lateinit var txtFichaCanceladas: TextView
+    private lateinit var txtFichaNoAsistio: TextView
     private lateinit var rcvCitas: RecyclerView
     private lateinit var txtVacio: TextView
     private lateinit var prgCargando: ProgressBar
@@ -59,6 +60,7 @@ class HistorialCitasActivity : AppCompatActivity() {
         txtFichaTodas.setText(R.string.historial_todas)
         txtFichaAtendidas.setText(R.string.historial_atendidas)
         txtFichaCanceladas.setText(R.string.historial_canceladas)
+        txtFichaNoAsistio.setText(R.string.historial_no_asistio)
         pintarFichas()
 
         configurarListeners()
@@ -75,6 +77,7 @@ class HistorialCitasActivity : AppCompatActivity() {
         txtFichaTodas = findViewById(R.id.txtFichaTodas)
         txtFichaAtendidas = findViewById(R.id.txtFichaAtendidas)
         txtFichaCanceladas = findViewById(R.id.txtFichaCanceladas)
+        txtFichaNoAsistio = findViewById(R.id.txtFichaNoAsistio)
         rcvCitas = findViewById(R.id.rcvCitas)
         txtVacio = findViewById(R.id.txtVacio)
         prgCargando = findViewById(R.id.prgCargando)
@@ -89,6 +92,7 @@ class HistorialCitasActivity : AppCompatActivity() {
         txtFichaTodas.setOnClickListener { elegirFiltro(clsHistorialCitasPresentador.TODAS) }
         txtFichaAtendidas.setOnClickListener { elegirFiltro(clsHistorialCitasPresentador.ATENDIDAS) }
         txtFichaCanceladas.setOnClickListener { elegirFiltro(clsHistorialCitasPresentador.CANCELADAS) }
+        txtFichaNoAsistio.setOnClickListener { elegirFiltro(clsHistorialCitasPresentador.NO_ASISTIO) }
 
         navInicio.setOnClickListener { clsNavegacion.abrirPanelPaciente(this) }
         navMisCitas.setOnClickListener { clsNavegacion.abrirDestinoPaciente(this, MisCitasActivity::class.java) }
@@ -115,11 +119,14 @@ class HistorialCitasActivity : AppCompatActivity() {
             filtroActual == clsHistorialCitasPresentador.ATENDIDAS)
         clsEstilos.pintarFicha(txtFichaCanceladas, R.color.estado_cancelada,
             filtroActual == clsHistorialCitasPresentador.CANCELADAS)
+        clsEstilos.pintarFicha(txtFichaNoAsistio, R.color.divisor,
+            filtroActual == clsHistorialCitasPresentador.NO_ASISTIO)
 
         // Para el lector de pantalla
         txtFichaTodas.isSelected = todas
         txtFichaAtendidas.isSelected = filtroActual == clsHistorialCitasPresentador.ATENDIDAS
         txtFichaCanceladas.isSelected = filtroActual == clsHistorialCitasPresentador.CANCELADAS
+        txtFichaNoAsistio.isSelected = filtroActual == clsHistorialCitasPresentador.NO_ASISTIO
     }
 
     private fun abrirDetalle(idCita: Int) {

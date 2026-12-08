@@ -89,6 +89,7 @@
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
+                        android:layout_marginEnd="@dimen/separacion_lista"
                         android:layout_weight="1"
                         android:background="@drawable/tarjeta"
                         android:orientation="vertical">
@@ -115,6 +116,37 @@
                             android:paddingStart="@dimen/relleno_tarjeta"
                             android:paddingBottom="@dimen/relleno_tarjeta"
                             android:text="@string/panel_atendidas" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:background="@drawable/tarjeta"
+                        android:orientation="vertical">
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="8dp"
+                            android:layout_margin="2dp"
+                            android:background="@color/divisor" />
+
+                        <TextView
+                            android:id="@+id/txtNoAsistio"
+                            style="@style/Texto.TituloPanel"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:paddingStart="@dimen/relleno_tarjeta"
+                            android:paddingTop="4dp"
+                            android:text="0" />
+
+                        <TextView
+                            style="@style/Texto.Cuerpo"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:paddingStart="@dimen/relleno_tarjeta"
+                            android:paddingBottom="@dimen/relleno_tarjeta"
+                            android:text="@string/panel_no_asistio" />
                     </LinearLayout>
                 </LinearLayout>
 

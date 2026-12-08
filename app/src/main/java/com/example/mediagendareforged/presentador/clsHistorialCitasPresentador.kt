@@ -14,6 +14,7 @@ class clsHistorialCitasPresentador(private val vista: HistorialCitasActivity) {
         const val TODAS = ""
         const val ATENDIDAS = "Atendida"
         const val CANCELADAS = "Cancelada"
+        const val NO_ASISTIO = "No asistió"
     }
 
     private val modelo = clsPacienteModelo()

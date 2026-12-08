@@ -34,6 +34,7 @@ class PanelMedicoActivity : AppCompatActivity() {
     private lateinit var txtEspecialidad: TextView
     private lateinit var txtProgramadas: TextView
     private lateinit var txtAtendidas: TextView
+    private lateinit var txtNoAsistio: TextView
     private lateinit var lytSiguienteCita: LinearLayout
     private lateinit var txtCitaMes: TextView
     private lateinit var txtCitaDia: TextView
@@ -87,6 +88,7 @@ class PanelMedicoActivity : AppCompatActivity() {
         txtEspecialidad = findViewById(R.id.txtEspecialidad)
         txtProgramadas = findViewById(R.id.txtProgramadas)
         txtAtendidas = findViewById(R.id.txtAtendidas)
+        txtNoAsistio = findViewById(R.id.txtNoAsistio)
         lytSiguienteCita = findViewById(R.id.lytSiguienteCita)
         txtCitaMes = findViewById(R.id.txtCitaMes)
         txtCitaDia = findViewById(R.id.txtCitaDia)
@@ -132,9 +134,10 @@ class PanelMedicoActivity : AppCompatActivity() {
         txtEspecialidad.text = especialidad
     }
 
-    fun mostrarResumen(programadas: Int, atendidas: Int) {
+    fun mostrarResumen(programadas: Int, atendidas: Int, noAsistio: Int) {
         txtProgramadas.text = programadas.toString()
         txtAtendidas.text = atendidas.toString()
+        txtNoAsistio.text = noAsistio.toString()
     }
 
     fun mostrarSiguienteCita(idCita: Int, mes: String, dia: String, hora: String,

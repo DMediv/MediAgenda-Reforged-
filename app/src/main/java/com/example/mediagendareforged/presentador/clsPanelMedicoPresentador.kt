@@ -31,7 +31,7 @@ class clsPanelMedicoPresentador(private val vista: PanelMedicoActivity) {
                     resultado.status == retrofitCliente.EXITO && panel != null -> {
                         val medico = panel.medico
                         vista.mostrarMedico(medico.nombre, "${medico.especialidad} · ${medico.consultorio}")
-                        vista.mostrarResumen(panel.resumenHoy.programadas, panel.resumenHoy.atendidas)
+                        vista.mostrarResumen(panel.resumenHoy.programadas, panel.resumenHoy.atendidas, panel.resumenHoy.noAsistio)
                         vista.mostrarNoLeidas(avisos.data?.noLeidas ?: 0)
 
                         val cita = panel.siguienteCita
@@ -45,7 +45,7 @@ class clsPanelMedicoPresentador(private val vista: PanelMedicoActivity) {
                                 cita.hora,
                                 cita.paciente,
                                 cita.consultorio,
-                                cita.estado
+                                cita.estadoVisible()
                             )
                         }
                     }
