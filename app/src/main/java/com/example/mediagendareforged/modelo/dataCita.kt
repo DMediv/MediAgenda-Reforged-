@@ -17,6 +17,22 @@ data class dataCita(
     @SerializedName("ubicacion") val ubicacion: String = "",
     @SerializedName("puede_cancelar") val puedeCancelar: Boolean? = null,
     @SerializedName("puede_reprogramar") val puedeReprogramar: Boolean? = null,
-    @SerializedName("consulta") val consulta: dataConsulta? = null
-)
+    @SerializedName("consulta") val consulta: dataConsulta? = null,
+    @SerializedName("asistencia") val asistencia: String? = null,
+    @SerializedName("motivo_cancelacion") val motivoCancelacion: String? = null
+) {
+    fun noAsistio(): Boolean = asistencia == ESTADO_NO_ASISTIO && estado != ESTADO_CANCELADA
+
+    fun estadoVisible(): String = if (noAsistio()) ESTADO_NO_ASISTIO else estado
+
+    fun cancelable(): Boolean =
+        (estado == ESTADO_AGENDADA || estado == ESTADO_REPROGRAMADA) && asistencia.isNullOrEmpty()
+
+    companion object {
+        const val ESTADO_AGENDADA = "Agendada"
+        const val ESTADO_REPROGRAMADA = "Reprogramada"
+        const val ESTADO_CANCELADA = "Cancelada"
+        const val ESTADO_NO_ASISTIO = "No asistió"
+    }
+}
 

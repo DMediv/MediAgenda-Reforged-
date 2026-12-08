@@ -91,6 +91,7 @@
     <string name="panel_resumen_hoy">Resumen de hoy</string>
     <string name="panel_programadas">Agendadas</string>
     <string name="panel_atendidas">Atendidas</string>
+    <string name="panel_no_asistio">No asistió</string>
     <string name="panel_siguiente_cita">Siguiente cita</string>
     <string name="panel_sin_citas">No tienes citas próximas.</string>
     <string name="panel_agenda">Agenda</string>
@@ -202,6 +203,22 @@
     <string name="historial_todas">Todas</string>
     <string name="historial_atendidas">Atendidas</string>
     <string name="historial_canceladas">Canceladas</string>
+    <string name="historial_no_asistio">No asistió</string>
+    <string name="cita_aviso_cancelada_medico_motivo">El médico canceló esta cita. Motivo: %1$s. Puedes agendar una nueva en otro horario.</string>
+    <string name="cita_aviso_no_asistio">El médico registró que no asististe a esta cita. Puedes agendar una nueva cuando lo necesites.</string>
+    <string name="agenda_cancelar_citas">Cancelar citas</string>
+    <string name="agenda_cancelar_titulo">Cancelar citas</string>
+    <string name="agenda_cancelar_todas">Todas las citas del día</string>
+    <string name="agenda_cancelar_ayuda">Marca las citas que deseas cancelar. Las citas atendidas, canceladas o con asistencia registrada no aparecen.</string>
+    <string name="agenda_cancelar_motivo">Motivo de la cancelación</string>
+    <string name="agenda_cancelar_continuar">Continuar</string>
+    <string name="agenda_cancelar_sin_citas">No hay citas que se puedan cancelar en este día.</string>
+    <string name="agenda_cancelar_error_seleccion">Selecciona al menos una cita.</string>
+    <string name="agenda_cancelar_error_motivo">Escribe un motivo de 5 a 255 caracteres.</string>
+    <string name="agenda_cancelar_confirmar_titulo">¿Confirmas la cancelación?</string>
+    <string name="agenda_cancelar_confirmar_texto">Se cancelarán %1$d cita(s) del %2$s. Esta acción no se puede deshacer y cada paciente recibirá un aviso con el motivo.</string>
+    <string name="agenda_cancelar_si">Sí, cancelar</string>
+    <string name="agenda_cancelar_fila">%1$s · %2$s</string>
 
 
     <string name="recuperar_titulo">Recuperar contraseña</string>

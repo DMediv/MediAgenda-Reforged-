@@ -45,7 +45,7 @@ class clsCitasAdaptador(private val alTocar: ((Int) -> Unit)? = null) :
         fila.txtHora.text = cita.hora
         fila.txtPersona.text = cita.medico
         fila.txtDetalle.text = "${cita.especialidad} · ${cita.consultorio}"
-        clsEstilos.pintarEstado(fila.txtEstado, cita.estado)
+        clsEstilos.pintarEstado(fila.txtEstado, cita.estadoVisible())
 
         val accion = alTocar
         if (accion != null) {

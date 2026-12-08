@@ -106,6 +106,9 @@ interface apiService {
     @GET("obtener_agenda.php")
     suspend fun obtenerAgenda(@Query("fecha") fecha: String): Response<dataRespuesta<List<dataCita>>>
 
+    @POST("cancelar_citas_medico.php")
+    suspend fun cancelarCitasMedico(@Body datos: dataCancelarCitasPeticion): Response<dataRespuesta<dataCancelacionMultiple>>
+
 
     @GET("obtener_mis_pacientes.php")
     suspend fun obtenerMisPacientes(

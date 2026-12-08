@@ -2,6 +2,7 @@ package com.example.mediagendareforged.presentador
 
 import com.example.mediagendareforged.conexion.retrofitCliente
 import com.example.mediagendareforged.modelo.clsMedicoModelo
+import com.example.mediagendareforged.modelo.dataCita
 import com.example.mediagendareforged.modelo.dataDiaCalendario
 import com.example.mediagendareforged.vista.AgendaActivity
 import kotlinx.coroutines.CoroutineScope
@@ -26,6 +27,8 @@ class clsAgendaPresentador(private val vista: AgendaActivity) {
 
     private var mesPedido = ""
     private var fechaPedida = ""
+    private var citasDia: List<dataCita> = emptyList()
+    private var cancelando = false
 
     fun recargar() {
         cargarMes()
@@ -79,8 +82,46 @@ class clsAgendaPresentador(private val vista: AgendaActivity) {
         }
     }
 
+    fun pedirCancelacion() {
+        if (cancelando) return
+        val cancelables = citasDia.filter { it.cancelable() }
+        if (cancelables.isEmpty()) {
+            vista.mostrarSinCancelables()
+            return
+        }
+        vista.mostrarDialogoCancelarCitas(clsFechas.fechaLarga(fechaPedida), cancelables)
+    }
+
+    fun cancelarCitas(ids: List<Int>, motivo: String) {
+        if (cancelando || ids.isEmpty()) return
+        cancelando = true
+        val fecha = fechaPedida
+        vista.mostrarCargandoCitas(true)
+
+        CoroutineScope(Dispatchers.IO).launch {
+            val resultado = modelo.cancelarCitas(fecha, ids, motivo)
+
+            withContext(Dispatchers.Main) {
+                cancelando = false
+                when (resultado.status) {
+                    retrofitCliente.EXITO -> {
+                        vista.mostrarAviso(resultado.message)
+                        recargar()
+                    }
+                    retrofitCliente.SESION_EXPIRADA -> vista.abrirSesionExpirada()
+                    retrofitCliente.SIN_CONEXION -> vista.abrirSinConexion()
+                    else -> {
+                        vista.mostrarAviso(resultado.message)
+                        cargarAgenda(seleccionada)
+                    }
+                }
+            }
+        }
+    }
+
     private fun cargarAgenda(fecha: String) {
         fechaPedida = fecha
+        citasDia = emptyList()
         val titulo = clsFechas.fechaLarga(fecha)
         vista.mostrarCargandoCitas(true)
 
@@ -94,6 +135,7 @@ class clsAgendaPresentador(private val vista: AgendaActivity) {
 
                 when {
                     resultado.status == retrofitCliente.EXITO && citas != null -> {
+                        citasDia = citas
                         if (citas.isEmpty()) vista.mostrarSinCitasDia(titulo, resultado.message)
                         else vista.mostrarCitasDia(titulo, citas)
                     }
@@ -101,6 +143,7 @@ class clsAgendaPresentador(private val vista: AgendaActivity) {
                     resultado.status == retrofitCliente.SIN_CONEXION -> vista.abrirSinConexion()
                     else -> vista.mostrarSinCitasDia(titulo, resultado.message)
                 }
+                vista.habilitarCancelacion(!cancelando && citasDia.any { it.cancelable() })
             }
         }
     }

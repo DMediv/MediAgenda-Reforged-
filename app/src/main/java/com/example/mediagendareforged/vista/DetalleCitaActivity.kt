@@ -131,16 +131,18 @@ class DetalleCitaActivity : AppCompatActivity() {
 
     fun mostrarAcciones(activa: Boolean, puedeReprogramar: Boolean,
                         puedeCancelar: Boolean, yaReprogramada: Boolean,
-                        canceladaPorMedico: Boolean) {
-        lytAviso.visibility = if (activa || canceladaPorMedico) View.VISIBLE else View.GONE
+                        canceladaPorMedico: Boolean, motivoCancelacion: String,
+                        noAsistio: Boolean) {
+        lytAviso.visibility = if (activa || canceladaPorMedico || noAsistio) View.VISIBLE else View.GONE
         lytBotones.visibility = if (activa) View.VISIBLE else View.GONE
-        txtAviso.setText(
-            when {
-                canceladaPorMedico -> R.string.cita_aviso_cancelada_medico
-                yaReprogramada -> R.string.cita_aviso_reprogramada
-                else -> R.string.cita_aviso_reglas
-            }
-        )
+        txtAviso.text = when {
+            canceladaPorMedico && motivoCancelacion.isNotBlank() ->
+                getString(R.string.cita_aviso_cancelada_medico_motivo, motivoCancelacion)
+            canceladaPorMedico -> getString(R.string.cita_aviso_cancelada_medico)
+            noAsistio -> getString(R.string.cita_aviso_no_asistio)
+            yaReprogramada -> getString(R.string.cita_aviso_reprogramada)
+            else -> getString(R.string.cita_aviso_reglas)
+        }
         btnReprogramar.isEnabled = puedeReprogramar
         btnCancelarCita.isEnabled = puedeCancelar
     }

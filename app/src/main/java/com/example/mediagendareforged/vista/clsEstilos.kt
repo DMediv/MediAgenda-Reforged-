@@ -34,6 +34,7 @@ object clsEstilos {
             "reprogramada" -> R.color.estado_reprogramada
             "atendida" -> R.color.estado_atendida
             "cancelada" -> R.color.estado_cancelada
+            "no asistió" -> R.color.divisor
             else -> R.color.fondo
         }
         etiqueta.text = estado

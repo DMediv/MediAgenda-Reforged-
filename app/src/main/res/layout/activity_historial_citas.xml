@@ -36,27 +36,38 @@
     </LinearLayout>
 
     <!-- Fichas de filtro, centradas en una fila -->
-    <LinearLayout
+    <HorizontalScrollView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:gravity="center"
-        android:orientation="horizontal"
-        android:paddingStart="@dimen/margen_pantalla"
-        android:paddingTop="@dimen/margen_pantalla"
-        android:paddingEnd="@dimen/margen_pantalla">
+        android:fillViewport="true"
+        android:scrollbars="none">
 
-        <include
-            android:id="@+id/txtFichaTodas"
-            layout="@layout/item_ficha" />
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:paddingStart="@dimen/margen_pantalla"
+            android:paddingTop="@dimen/margen_pantalla"
+            android:paddingEnd="@dimen/margen_pantalla">
 
-        <include
-            android:id="@+id/txtFichaAtendidas"
-            layout="@layout/item_ficha" />
+            <include
+                android:id="@+id/txtFichaTodas"
+                layout="@layout/item_ficha" />
 
-        <include
-            android:id="@+id/txtFichaCanceladas"
-            layout="@layout/item_ficha" />
-    </LinearLayout>
+            <include
+                android:id="@+id/txtFichaAtendidas"
+                layout="@layout/item_ficha" />
+
+            <include
+                android:id="@+id/txtFichaCanceladas"
+                layout="@layout/item_ficha" />
+
+            <include
+                android:id="@+id/txtFichaNoAsistio"
+                layout="@layout/item_ficha" />
+        </LinearLayout>
+    </HorizontalScrollView>
 
     <FrameLayout
         android:layout_width="match_parent"
